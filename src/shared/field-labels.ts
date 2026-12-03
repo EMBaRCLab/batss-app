@@ -35,7 +35,7 @@ export const SHORT_FIELD_LABELS = {
   treatmentEffectType: 'Effect Type',
   treatmentEffect: 'Effect Value',
   meanOutcome: 'Control Mean',
-  sd: 'SD',
+  sd: 'Standard Deviation',
   meanDiff: 'Mean Difference',
   m0: 'Burn-in',
   m: 'Patients Between',
