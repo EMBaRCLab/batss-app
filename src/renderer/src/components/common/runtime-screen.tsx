@@ -88,9 +88,10 @@ export function RuntimeScreen(): ReactElement {
 
           {isWorking && (
             <p className="mx-auto max-w-md text-center text-sm text-muted-foreground">
-              BATSS Studio uses R, a free statistics program, along with a couple of add-on packages
-              it needs to run simulations. The first time you open BATSS Studio, it checks for these
-              and installs anything missing — this only happens once.
+              BATSS Studio uses BATSS, a software package that provides Bayesian adaptive trial
+              simulation functionality. This package is based in the statistical computing language
+              R. When you open BATSS Studio, your machine will check that all required packages are
+              installed.
             </p>
           )}
 
