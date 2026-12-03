@@ -2,16 +2,8 @@ import { type ReactElement, useEffect, useRef } from 'react'
 
 import { RunStatusIcon } from '@/components/common/run-status-icon'
 import { Button } from '@/components/ui/button'
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle
-} from '@/components/ui/item'
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { outcomeTypes } from '@/lib/design-options'
 import { formatRunDate, formatRunDuration } from '@/lib/run-format'
 import { runStatusLabel } from '@/lib/run-status'
 import { cn } from '@/lib/utils'
@@ -65,7 +57,6 @@ export function RunsHistory(): ReactElement | null {
       <ScrollArea className="min-h-0 flex-1">
         <div className="flex flex-col gap-2 pr-4">
           {[...list].reverse().map((entry) => {
-            const Icon = outcomeTypes.find((type) => type.value === entry.input.outcomeType)?.icon
             const isSelected = entry.id === selectedEntry?.id
             const createdAt = formatRunDate(entry.createdAt)
             const duration = formatRunDuration(entry.result.durationMs)
@@ -93,7 +84,6 @@ export function RunsHistory(): ReactElement | null {
                   <ItemTitle className="min-w-0 truncate">{title}</ItemTitle>
                   <ItemDescription>{details}</ItemDescription>
                 </ItemContent>
-                <ItemActions>{Icon ? <Icon aria-hidden /> : null}</ItemActions>
                 <button
                   type="button"
                   aria-label={`${title}, ${details}`}
