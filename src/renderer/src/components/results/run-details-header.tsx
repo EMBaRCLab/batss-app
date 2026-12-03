@@ -112,9 +112,12 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
               title="Rename run"
               hint="Clear the name to show the run's date"
               onRename={(name) => editResult(entry.id, { name })}
-              className="-ml-1.5 h-auto max-w-full text-xl font-semibold"
+              // The edit box matches the name's size and padding, so the
+              // name doesn't shrink or shift when renaming starts
+              className="-ml-1.5 h-auto max-w-full text-xl font-semibold md:text-xl data-[slot=input]:px-1.5 data-[slot=input]:py-0.5"
             />
-            <p className="text-sm text-muted-foreground">{details}</p>
+            {/* Room for the name's focus ring, while editing or not */}
+            <p className="mt-1 text-sm text-muted-foreground">{details}</p>
           </div>
 
           <div className="flex flex-wrap gap-2">
