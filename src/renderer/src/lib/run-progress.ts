@@ -20,8 +20,8 @@ const STAGE_MARKERS: Record<string, RunStage> = {
 
 export const STAGE_LABEL: Record<RunStage, string> = {
   init: 'Getting the simulation ready…',
-  h1: 'Simulating trials with a treatment effect…',
-  h0: 'Simulating trials with no treatment effect…',
+  h1: 'Simulating trials with a target treatment effect…',
+  h0: 'Simulating trials with a null treatment effect…',
   results: 'Putting your results together…'
 }
 
