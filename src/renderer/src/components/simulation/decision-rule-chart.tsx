@@ -45,13 +45,13 @@ function getChartType(type: OutcomeType | undefined): {
 } {
   switch (type) {
     case 'binary':
-      return { key: 'oddsRatio', label: 'Odds Ratio', x: 1 }
+      return { key: 'oddsRatio', label: 'Odds ratio', x: 1 }
 
     case 'continuous':
-      return { key: 'meanDiff', label: 'Mean Difference', x: 0 }
+      return { key: 'meanDiff', label: 'Mean difference', x: 0 }
 
     default:
-      return { key: 'oddsRatio', label: 'Odds Ratio', x: 1 }
+      return { key: 'oddsRatio', label: 'Odds ratio', x: 1 }
   }
 }
 

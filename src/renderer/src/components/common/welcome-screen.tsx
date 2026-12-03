@@ -44,9 +44,9 @@ export function WelcomeScreen(): ReactElement {
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">BATSS Studio</CardTitle>
           <CardDescription>
-            Welcome to the Bayesian Adaptive Trials Simulator Software Application (BATSS App)! This
-            app will allow you to create Bayesian adaptive trial designs without the need for
-            coding.
+            Welcome to BATSS Studio. This application is based on the BATSS (Bayesian Adaptive Trial
+            Simulator Software) software package. BATSS Studio will allow you to create a Bayesian
+            adaptive trial design without the need for coding.
           </CardDescription>
           <CardDescription className="mt-1 font-medium text-foreground">
             Start a new study design or load one you saved earlier.

@@ -39,4 +39,14 @@ describe('outcomeChartSvg', () => {
     expect(svg).not.toContain('Power Target')
     expect(barOutcomes(svg)).not.toContain('Experimental Superior')
   })
+
+  test('labels the legend with reader-facing names while bars keep the raw keys', () => {
+    const svg = outcomeChartSvg(BOTH_RULES)
+    const texts = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((match) => match[1])
+    expect(texts).toContain('Treatment superior')
+    expect(texts).toContain('Treatment futile')
+    expect(texts).not.toContain('Experimental Superior')
+    expect(texts).not.toContain('Futility')
+    expect(barOutcomes(svg)).toContain('Experimental Superior')
+  })
 })

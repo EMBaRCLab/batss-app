@@ -96,11 +96,11 @@ describe('buildRunReport', () => {
 
   test('holds the design, the rules and the results as text', async () => {
     const xml = await documentXml(SUCCESS)
-    expect(xml).toContain('>Odds Ratio<')
+    expect(xml).toContain('>Odds ratio<')
     expect(xml).toContain('>P(OR &gt; 1) &gt; 0.95<')
     expect(xml).toContain('>P(OR &gt; 1) &lt; 0.05<')
     // The outcomes table, superior first, to three places
-    expect(xml.indexOf('>Experimental Superior<')).toBeLessThan(xml.indexOf('>Inconclusive<'))
+    expect(xml.indexOf('>Treatment superior<')).toBeLessThan(xml.indexOf('>Inconclusive<'))
     expect(xml).toContain('>0.750<')
     // Sample sizes: total mean under the null is (60 + 120 + 216) / 3
     expect(xml).toContain('>132<')
@@ -108,6 +108,14 @@ describe('buildRunReport', () => {
     // Each line of the notes is its own paragraph
     expect(xml).toContain('>For the protocol<')
     expect(xml).toContain('>Second line<')
+  })
+
+  test("names outcomes for the reader, not by R's raw names", async () => {
+    const xml = await documentXml(SUCCESS)
+    expect(xml).toContain('>Treatment superior<')
+    expect(xml).toContain('>Treatment futile<')
+    expect(xml).not.toContain('Experimental Superior')
+    expect(xml).not.toContain('>Futility<')
   })
 
   test('ends with the R script', async () => {

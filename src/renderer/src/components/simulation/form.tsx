@@ -214,7 +214,7 @@ export function SimulationForm({
     if (step === steps.length - 1) {
       return (
         <Button type="button" onClick={handlePrimaryAction}>
-          <Play className="mr-2 h-5 w-5 transition-transform" /> Run Simulation
+          <Play className="mr-2 h-5 w-5 transition-transform" /> Run Trial Simulations
         </Button>
       )
     }

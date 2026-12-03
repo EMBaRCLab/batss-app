@@ -36,7 +36,7 @@ export const MENU_VIEWS = [
   { view: 'dashboard', label: 'Dashboard', shortcut: MENU_SHORTCUTS['go-dashboard'] },
   { view: 'simulation', label: 'Run Simulation' },
   { view: 'batch', label: 'Batch Processing' },
-  { view: 'table', label: 'Simulations Table' },
+  { view: 'table', label: 'All Runs' },
   { view: 'results', label: 'Results' }
 ] as const
 

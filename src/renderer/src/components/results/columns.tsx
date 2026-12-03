@@ -41,7 +41,7 @@ function outcomeScopedField(key: OutcomeScopedColumnId): {
 
 /**
  * A run as the table shows it, for the search box: dates, labels and
- * values as displayed (e.g. "Nov 10, 2026" or "Odds Ratio"), not as
+ * values as displayed (e.g. "Nov 10, 2026" or "Odds ratio"), not as
  * stored (an ISO date, "oddsRatio"), so what's on screen can be found.
  */
 export function searchText(entry: SimulationResultEntry): string {

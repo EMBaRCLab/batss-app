@@ -129,7 +129,7 @@ function createWindow(): void {
   })
   mainWindow = new BrowserWindow({
     ...state.bounds,
-    // Below this the sidebar plus the wider pages (e.g. Simulation Runs)
+    // Below this the sidebar plus the wider pages (e.g. All Runs)
     // stop fitting comfortably
     minWidth: 960,
     minHeight: 600,

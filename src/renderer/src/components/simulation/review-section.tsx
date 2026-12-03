@@ -78,15 +78,13 @@ export function ReviewSection({ form }: { form: SimulationFormStore }): ReactEle
 
       <div className="space-y-2 text-sm text-muted-foreground">
         <p>
-          The Bayesian adaptive trial simulation process can be lengthy. As each interim analysis
-          takes about a few seconds, you can calculate an approximate trial simulation time by
-          multiplying the duration for each interim analysis (~5 seconds), by the number of interim
-          analyses in one trial ((maximum sample size - burn-in sample size) divided by patients
-          between interim analyses), by the number of trial simulations (number of simulated
-          trials). The simulator will run these analyses for the target treatment effect and a null
-          treatment effect, effectively doubling the calculated length of time. This simulation time
-          will be divided across all active cores. You can modify the number of active cores under
-          Performance Settings.
+          The Bayesian adaptive trial simulation process can be lengthy due to the number of interim
+          analyses in each simulated trial. Simulations are run under two scenarios, assuming (1) a
+          null treatment effect and (2) a target treatment effect. As each interim analysis takes
+          around 5 seconds, running 1000 simulations for 5 planned interim analyses for the null and
+          target scenarios could take up to 14 hours. This simulation time is split over the number
+          of cores, specified under Performance Settings. We recommend lowering the number of
+          simulated trials to start and increasing the number when finalizing your design.
         </p>
         <p>
           Feel free to click away while you&apos;re running a design - a desktop notification will

@@ -3,27 +3,27 @@ import { type ReactElement } from 'react'
 import { HelpPanel, HelpSection } from './help-panel'
 
 // Shown beside the Review step in place of field help, so the user knows
-// what Run Simulation will do before they click it.
+// what Run Trial Simulations will do before they click it.
 export function ReviewHelp(): ReactElement {
   return (
     <HelpPanel>
       <p className="leading-relaxed">
-        When you click <span className="font-medium text-foreground">Run Simulation</span>:
+        When you click <span className="font-medium text-foreground">Run Trial Simulations</span>:
       </p>
 
       <ol className="list-decimal space-y-3 pl-5 leading-relaxed">
         <li>
-          BATSS runs on this computer, using the CPU share set in Performance Settings. The top of
-          the review explains how to work out roughly how long it will take.
-        </li>
-        <li>Progress appears below the form as the run works through its stages.</li>
-        <li>
-          The form is read-only while it runs. You can still step back through it, use other pages,
-          or click Cancel to stop.
+          Trial simulations will begin. A progress bar will indicate when target and null treatment
+          effect scenario simulations are complete.
         </li>
         <li>
-          When it finishes, the run is added to this design&apos;s history and Results opens.
-          You&apos;ll also get a system notification, unless it&apos;s turned off in Settings.
+          During simulations, you can continue to click through the application, however, you cannot
+          edit your design parameters. If you need to make changes, click Cancel and update your
+          design.
+        </li>
+        <li>
+          When the simulations are complete, the completed run is added to this design&apos;s
+          history and the Results pane opens.
         </li>
       </ol>
 

@@ -67,7 +67,7 @@ export function RunSummaryChart(): ReactElement | null {
       <CardHeader className="gap-2">
         <div className="flex items-center justify-between">
           <CardTitle>
-            Graphical Summary of Simulated Trial Outcome Probabilities by Scenario
+            Graphical summary of simulated trial results by treatment effect scenario
           </CardTitle>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -110,9 +110,10 @@ export function RunSummaryChart(): ReactElement | null {
           </DropdownMenu>
         </div>
         <CardDescription>
-          The following graph summarizes the probabilities of each trial outcome across the
-          simulated scenarios. Each bar represents a scenario and the probabilities of each trial
-          outcome
+          The following graph summarizes the probabilities of each trial result by treatment effect
+          scenario. The first column represents the null effect scenario, which assumes no
+          difference between the treatment arm and control arm. The second column represents the
+          target effect scenario, using the assumed treatment effect.
         </CardDescription>
       </CardHeader>
 

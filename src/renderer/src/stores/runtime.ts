@@ -1,6 +1,7 @@
 import type { RuntimePackage, RuntimeStatus, RuntimeUpdate } from '@shared/runtime-types'
 import { create } from 'zustand'
 
+import { toast } from '@/components/ui/toast'
 import { createErrorReference, logError, withReference } from '@/lib/error-reference'
 import { appendLogs, subscribeLogs } from '@/lib/log-buffer'
 import { toError } from '@/lib/utils'
@@ -137,6 +138,10 @@ export const useRuntime = create<RuntimeState>((set, get) => ({
         failed: 'One or more packages failed to update'
       }
     )
+
+    if (get().status === 'ready') {
+      toast.add({ type: 'success', description: 'R packages updated.' })
+    }
   },
 
   loadAppVersion: async () => {

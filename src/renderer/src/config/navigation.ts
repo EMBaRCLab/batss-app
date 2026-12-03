@@ -17,7 +17,7 @@ export const navigationItems = [
     view: 'batch'
   },
   {
-    title: 'Simulations Table',
+    title: 'All Runs',
     icon: Table,
     view: 'table'
   },

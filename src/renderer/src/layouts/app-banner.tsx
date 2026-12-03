@@ -62,17 +62,6 @@ export function AppBanner(): ReactElement | null {
   }
 
   switch (status) {
-    case 'ready':
-      if (dismissedKey === `ready:${message}`) return null
-      return (
-        <Banner
-          variant="success"
-          title={message}
-          dismissible
-          onDismiss={() => dismiss(`ready:${message}`)}
-        />
-      )
-
     case 'error':
       if (dismissedKey === `error:${message}`) return null
       return (
