@@ -1,18 +1,12 @@
 import { MAX_RUN_NAME_LENGTH, MAX_RUN_NOTES_LENGTH } from '@shared/design-rules'
 import { runRScript } from '@shared/r-script'
 import type { SimulationResultEntry } from '@shared/simulation-types'
-import { ChevronDown, FileCode, FileText, History, Trash2 } from 'lucide-react'
+import { FileCode, FileText, History, Trash2 } from 'lucide-react'
 import { type ReactElement, useId, useState } from 'react'
 
 import { EditableInPlaceInput } from '@/components/common/editable-inplace-input'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from '@/components/ui/toast'
@@ -26,6 +20,7 @@ import { useEngine } from '@/stores/engine'
 import { useRuntime } from '@/stores/runtime'
 
 import { ConfirmDeleteRuns } from './confirm-delete-runs'
+import { RScriptDialog } from './r-script-dialog'
 
 // The notes' character count shows once this close to the limit
 const NOTES_COUNT_FROM = 200
@@ -51,6 +46,8 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
   const startFromRun = useDesign((state) => state.startFromRun)
 
   const [confirming, setConfirming] = useState(false)
+  const [showingScript, setShowingScript] = useState(false)
+  const [script, setScript] = useState('')
   const [notes, setNotes] = useState(entry.notes ?? '')
   const notesId = useId()
 
@@ -67,14 +64,30 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
   }
 
   // Any run, failed ones too: the script is a way to look into an
-  // error in R itself
-  const exportRScript = async (): Promise<void> => {
+  // error in R itself. Built on opening, as building it can fail
+  const showRScript = (): void => {
     try {
-      const script = runRScript(entry, { designName, designDescription, appVersion })
-      await saveExport(
+      setScript(runRScript(entry, { designName, designDescription, appVersion }))
+      setShowingScript(true)
+    } catch (error) {
+      const failure = requestFailed(error, 'R script', 'Try again.')
+      toast.add({
+        type: 'error',
+        title: "Couldn't show the R script",
+        description: failure.message
+      })
+    }
+  }
+
+  const saveRScript = async (): Promise<void> => {
+    try {
+      // Closed once saved, which is the sign it worked; left open if
+      // the user cancels the Save dialog
+      const saved = await saveExport(
         runExportFileName(designName, 'R script', entry.createdAt, 'R'),
         new Blob([script], { type: 'text/plain;charset=utf-8' })
       )
+      if (saved) setShowingScript(false)
     } catch (error) {
       const failure = requestFailed(error, 'R script export', 'Try again.')
       toast.add({
@@ -134,25 +147,15 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
               Start from these design parameters
             </Button>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button variant="outline" size="sm">
-                    Export
-                    <ChevronDown />
-                  </Button>
-                }
-              />
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => void exportReport()}>
-                  <FileText />
-                  Word report
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => void exportRScript()}>
-                  <FileCode />R script
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <Button variant="outline" size="sm" onClick={showRScript}>
+              <FileCode />
+              See R script
+            </Button>
+
+            <Button variant="outline" size="sm" onClick={() => void exportReport()}>
+              <FileText />
+              Generate Word report
+            </Button>
 
             <Button
               variant="destructive"
@@ -189,6 +192,13 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
         open={confirming}
         onOpenChange={setConfirming}
         onConfirm={() => deleteResults([entry.id])}
+      />
+
+      <RScriptDialog
+        script={script}
+        open={showingScript}
+        onOpenChange={setShowingScript}
+        onSave={() => void saveRScript()}
       />
     </Card>
   )
