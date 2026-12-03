@@ -15,7 +15,7 @@ export function DashboardParameters(): ReactElement | null {
     <Card>
       <CardHeader>
         <CardTitle>Design Parameters</CardTitle>
-        <CardDescription>Current configuration for this study design.</CardDescription>
+        <CardDescription>Most recently used trial design parameters.</CardDescription>
       </CardHeader>
       <CardContent>
         <DesignParams input={design.input} />

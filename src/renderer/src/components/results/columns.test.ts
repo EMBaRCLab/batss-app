@@ -26,7 +26,7 @@ describe('searchText', () => {
   test('holds the values as the table shows them, not as stored', () => {
     const text = searchText(ENTRY)
     expect(text).toContain(formatRunDate(ENTRY.createdAt))
-    expect(text).toContain('Odds Ratio')
+    expect(text).toContain('Odds ratio')
     expect(text).not.toContain('oddsRatio')
     expect(text).toContain('Error')
     expect(text).toContain('2m 3s')

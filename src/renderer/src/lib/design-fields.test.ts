@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { decisionRuleSummaries } from './design-fields'
+import { decisionRuleSummaries, fieldsFor } from './design-fields'
 
 const SUPERIORITY = { type: 'superiority', margin: 1, threshold: 0.95 } as const
 const FUTILITY = { type: 'futility', margin: 1, threshold: 0.05 } as const
@@ -32,6 +32,24 @@ describe('decisionRuleSummaries', () => {
     expect(decisionRuleSummaries({ decisionRules: [SUPERIORITY] })).toEqual([])
     expect(decisionRuleSummaries({ outcomeType: 'ordinal', decisionRules: [SUPERIORITY] })).toEqual(
       []
+    )
+  })
+})
+
+describe('fieldsFor', () => {
+  const shown = (outcomeType: 'binary' | 'continuous', key: string, input: object): unknown =>
+    fieldsFor(outcomeType)
+      .find((field) => field.key === key)
+      ?.value({ outcomeType, ...input })
+
+  test('shows the outcome type in sentence case', () => {
+    expect(shown('binary', 'outcomeType', {})).toBe('Binary')
+    expect(shown('continuous', 'outcomeType', {})).toBe('Continuous')
+  })
+
+  test('shows the treatment effect type in sentence case', () => {
+    expect(shown('binary', 'treatmentEffectType', { treatmentEffectType: 'oddsRatio' })).toBe(
+      'Odds ratio'
     )
   })
 })

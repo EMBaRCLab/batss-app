@@ -66,7 +66,7 @@ function DesignDescription({ description }: { description: string }): ReactEleme
         id={id}
         value={draft}
         maxLength={MAX_DESIGN_DESCRIPTION_LENGTH}
-        placeholder="What is this design for? e.g. Phase II, primary endpoint exacerbations"
+        placeholder="What is this design for? Define your PICO (population, intervention, comparator, outcome)."
         onChange={(event) => setDraft(event.target.value)}
         onBlur={save}
       />

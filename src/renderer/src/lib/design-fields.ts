@@ -2,7 +2,7 @@ import { FIELD_LABELS } from '@shared/field-labels'
 import type { DecisionRule, DesignInput } from '@shared/simulation-types'
 
 import { decisionRuleFormula } from '@/lib/decision-rule-formula'
-import { getTreatmentEffectLabel } from '@/lib/design-options'
+import { getTreatmentEffectLabel, outcomeTypes } from '@/lib/design-options'
 
 /**
  * A loosely-typed "whatever design values we currently have" bag. Two
@@ -52,7 +52,8 @@ const designFields: DesignField[] = [
     key: 'outcomeType',
     label: FIELD_LABELS.outcomeType,
     section: 'outcome',
-    value: (input) => input.outcomeType
+    value: (input) =>
+      outcomeTypes.find((type) => type.value === input.outcomeType)?.label ?? input.outcomeType
   },
   {
     key: 'probability',

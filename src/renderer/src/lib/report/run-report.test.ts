@@ -96,7 +96,7 @@ describe('buildRunReport', () => {
 
   test('holds the design, the rules and the results as text', async () => {
     const xml = await documentXml(SUCCESS)
-    expect(xml).toContain('>Odds Ratio<')
+    expect(xml).toContain('>Odds ratio<')
     expect(xml).toContain('>P(OR &gt; 1) &gt; 0.95<')
     expect(xml).toContain('>P(OR &gt; 1) &lt; 0.05<')
     // The outcomes table, superior first, to three places
