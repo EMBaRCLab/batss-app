@@ -102,8 +102,8 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
   return (
     <Card>
       <CardContent className="flex flex-col gap-4">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
+        <div className="flex flex-wrap gap-x-4 gap-y-3 items-start">
+          <div className="grow basis-48 min-w-0">
             <h1 className="sr-only">Results</h1>
             <EditableInPlaceInput
               name={entry.name ?? ''}
@@ -117,7 +117,7 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
             <p className="text-sm text-muted-foreground">{details}</p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap justify-end gap-2">
+          <div className="flex flex-wrap gap-2">
             {/* Any run, failed ones too: fixing a failed run's settings is a
                 common reason to start from it. Not while a simulation runs,
                 when the wizard is locked */}

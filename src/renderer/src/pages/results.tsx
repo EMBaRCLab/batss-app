@@ -30,7 +30,7 @@ export default function Results(): ReactElement {
           already wraps every page */}
       <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-6">
         <section className="flex flex-col gap-6">
-          <Button variant="link" onClick={() => navigate('table')}>
+          <Button className="self-start" variant="link" onClick={() => navigate('table')}>
             <Table />
             See and filter through all runs
           </Button>
