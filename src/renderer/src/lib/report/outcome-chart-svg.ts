@@ -9,6 +9,7 @@ import type { SimulationChartRow, SimulationOutcome } from '@shared/simulation-t
 import { OUTCOME_PRINT_COLOURS } from '@/lib/outcome-colours'
 import {
   hasSuperiorOutcome,
+  OUTCOME_LABELS,
   POWER_TARGET,
   SCENARIO_LABELS,
   TYPE_I_ERROR_TARGET
@@ -100,9 +101,9 @@ export function outcomeChartSvg(chart: readonly SimulationChartRow[]): string {
   for (const outcome of produced) {
     parts.push(
       `<rect x="${legendX}" y="${legendY - 10}" width="12" height="12" fill="${OUTCOME_PRINT_COLOURS[outcome]}"/>`,
-      `<text x="${legendX + 18}" y="${legendY}" font-size="12" fill="${TEXT}" ${FONT}>${outcome}</text>`
+      `<text x="${legendX + 18}" y="${legendY}" font-size="12" fill="${TEXT}" ${FONT}>${OUTCOME_LABELS[outcome]}</text>`
     )
-    legendX += 18 + outcome.length * 7 + 24
+    legendX += 18 + OUTCOME_LABELS[outcome].length * 7 + 24
   }
 
   return (

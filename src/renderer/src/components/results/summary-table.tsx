@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table'
-import { SCENARIO_LABELS } from '@/lib/results-labels'
+import { OUTCOME_LABELS, SCENARIO_LABELS } from '@/lib/results-labels'
 
 // R leaves out a scenario's value when no simulated trial ended that way
 const proportion = (value: number | undefined): string => (value ?? 0).toFixed(3)
@@ -35,7 +35,7 @@ export function SummaryTable({ rows }: { rows: SimulationSummaryRow[] }): ReactE
       <TableBody>
         {ordered.map((row) => (
           <TableRow key={row.Outcome}>
-            <TableCell className="font-bold">{row.Outcome}</TableCell>
+            <TableCell className="font-bold">{OUTCOME_LABELS[row.Outcome]}</TableCell>
 
             {SIMULATION_SCENARIOS.map((scenario) => (
               <TableCell key={scenario}>{proportion(row[scenario])}</TableCell>

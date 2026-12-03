@@ -23,7 +23,7 @@ import {
 } from 'docx'
 
 import { decisionRuleSummaries, fieldsFor } from '@/lib/design-fields'
-import { SCENARIO_LABELS } from '@/lib/results-labels'
+import { OUTCOME_LABELS, SCENARIO_LABELS } from '@/lib/results-labels'
 import { formatRunDate, formatRunDuration } from '@/lib/run-format'
 import { runStatusLabel } from '@/lib/run-status'
 import { calculateScenarioStats } from '@/lib/sample-size-stats'
@@ -168,7 +168,7 @@ function resultsSections(
   const outcomeRows = [...result.table]
     .sort((a, b) => SIMULATION_OUTCOMES.indexOf(a.Outcome) - SIMULATION_OUTCOMES.indexOf(b.Outcome))
     .map((row) => [
-      row.Outcome,
+      OUTCOME_LABELS[row.Outcome],
       ...SIMULATION_SCENARIOS.map((scenario) => (row[scenario] ?? 0).toFixed(3))
     ])
 

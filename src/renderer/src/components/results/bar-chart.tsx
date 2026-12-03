@@ -20,7 +20,12 @@ import {
   ChartTooltipContent
 } from '@/components/ui/chart'
 import { OUTCOME_COLOURS } from '@/lib/outcome-colours'
-import { hasSuperiorOutcome, POWER_TARGET, TYPE_I_ERROR_TARGET } from '@/lib/results-labels'
+import {
+  hasSuperiorOutcome,
+  OUTCOME_LABELS,
+  POWER_TARGET,
+  TYPE_I_ERROR_TARGET
+} from '@/lib/results-labels'
 
 // Each outcome's bar
 const OUTCOME_KEYS = {
@@ -40,7 +45,7 @@ const STACK_ORDER = [
 const chartConfig = Object.fromEntries(
   STACK_ORDER.map((outcome) => [
     OUTCOME_KEYS[outcome],
-    { label: outcome, color: OUTCOME_COLOURS[outcome] }
+    { label: OUTCOME_LABELS[outcome], color: OUTCOME_COLOURS[outcome] }
   ])
 ) satisfies ChartConfig
 
