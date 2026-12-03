@@ -32,7 +32,7 @@ export default function Results(): ReactElement {
         <section className="flex flex-col gap-6">
           <Button variant="link" onClick={() => navigate('table')}>
             <Table />
-            Open runs table
+            See and filter through all runs
           </Button>
           <RunDetailsHeader />
 

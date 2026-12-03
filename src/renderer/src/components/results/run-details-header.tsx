@@ -128,7 +128,7 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
               onClick={() => startFromRun(entry.id)}
             >
               <History />
-              Start from this run
+              Start from these design parameters
             </Button>
 
             <DropdownMenu>
