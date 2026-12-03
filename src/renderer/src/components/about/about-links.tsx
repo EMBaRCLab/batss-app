@@ -55,7 +55,7 @@ export function AboutLinks(): ReactElement {
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Project lead and statistical methodology by{' '}
+        Project lead:{' '}
         <a href={`mailto:${PROJECT_LEAD_EMAIL}`} className="underline">
           Arlene Jiang
         </a>

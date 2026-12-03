@@ -438,7 +438,7 @@ This project is licensed under the GNU General Public License v3.0 - see the [LI
 
 ## Acknowledgments
 
-- **Arlene Jiang** ([arlene.jiang@sickkids.ca](mailto:arlene.jiang@sickkids.ca)) — project lead and statistical methodology
+- **Arlene Jiang** ([arlene.jiang@sickkids.ca](mailto:arlene.jiang@sickkids.ca)) — project lead
 - [BATSS](https://batss-dev.github.io/BATSS/) — the Bayesian Adaptive Trial Simulator Software R package this application is built around
 - [R-INLA](https://www.r-inla.org/) — Integrated Nested Laplace Approximation, the inference engine BATSS uses under the hood
 - [Electron](https://www.electronjs.org/) / [electron-vite](https://electron-vite.org/) — desktop application framework and build tooling
