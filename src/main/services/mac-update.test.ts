@@ -18,7 +18,7 @@ describe('findDiskImage', () => {
   test("picks the release's .dmg and its GitHub download address", () => {
     expect(findDiskImage(RELEASE)).toEqual({
       fileName: 'batss-studio-5.7.5.dmg',
-      url: 'https://github.com/SK-EMBaRCLab/batss-app/releases/download/v5.7.5/batss-studio-5.7.5.dmg',
+      url: 'https://github.com/EMBaRCLab/batss-app/releases/download/v5.7.5/batss-studio-5.7.5.dmg',
       sha512: 'dmg-hash',
       size: 145922045
     })

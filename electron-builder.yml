@@ -73,5 +73,5 @@ appImage:
 npmRebuild: false
 publish:
   provider: github
-  owner: SK-EMBaRCLab
+  owner: EMBaRCLab
   repo: batss-app
