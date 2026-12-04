@@ -21,6 +21,7 @@ import { useSimulation } from '@/stores/simulation'
 import { SimulationFormStore } from '@/types/form-types'
 
 import { DecisionRuleHelp } from './decision-rule-help'
+import { type FooterAction, footerActions } from './footer-actions'
 import { FormLockedContext } from './form-locked'
 import { OutcomeParametersHelp } from './outcome-parameters-help'
 import { OutcomeParametersSection } from './outcome-parameters-section'
@@ -202,28 +203,43 @@ export function SimulationForm({
     if (await checkSteps(0, steps.length)) submit(form)
   }
 
-  const runButton = (): ReactElement => {
-    if (isRunning) {
-      return (
-        <Button variant="destructive" onClick={() => cancel()}>
-          <Square className="mr-2 h-5 w-5 transition-transform animate-pulse scale-110" /> Cancel
-        </Button>
-      )
-    }
+  // While a run is in progress the form is locked, so Next only moves on,
+  // like clicking the stepper: nothing to check, and the steps reached
+  // stay as they were
+  const handleNext = (): void => {
+    if (isRunning) setStep((current) => Math.min(current + 1, steps.length - 1))
+    else void handlePrimaryAction()
+  }
 
-    if (step === steps.length - 1) {
-      return (
-        <Button type="button" onClick={handlePrimaryAction}>
-          <Play className="mr-2 h-5 w-5 transition-transform" /> Run Trial Simulations
-        </Button>
-      )
+  const actionButton = (action: FooterAction): ReactElement => {
+    switch (action) {
+      case 'cancel':
+        return (
+          <Button key="cancel" type="button" variant="destructive" onClick={() => cancel()}>
+            <Square className="mr-2 h-5 w-5 transition-transform animate-pulse scale-110" /> Cancel
+          </Button>
+        )
+      // Run and Next share a key: Next becomes Run on the last step, and
+      // staying the same button keeps keyboard focus on it
+      case 'run':
+        return (
+          <Button key="primary" type="button" onClick={handlePrimaryAction}>
+            <Play className="mr-2 h-5 w-5 transition-transform" /> Run Trial Simulations
+          </Button>
+        )
+      case 'next':
+        return (
+          // Only navigation while running, like Back, so Cancel stands out
+          <Button
+            key="primary"
+            type="button"
+            variant={isRunning ? 'outline' : 'default'}
+            onClick={handleNext}
+          >
+            Next
+          </Button>
+        )
     }
-
-    return (
-      <Button type="button" onClick={handlePrimaryAction}>
-        Next
-      </Button>
-    )
   }
 
   const { title, helpTitle = title } = steps[step]
@@ -327,18 +343,21 @@ export function SimulationForm({
               </Sheet>
             </div>
 
-            <div className="flex shrink-0 justify-between border-t pt-4">
+            {/* On its own line, so Back and the buttons always fit on one row */}
+            {isRunning && (
+              <p className="shrink-0 pb-2 text-xs text-muted-foreground">
+                Editing is paused while the simulation runs.
+              </p>
+            )}
+
+            <div className="flex shrink-0 items-center justify-between gap-2 border-t pt-4">
               <Button type="button" variant="outline" disabled={step === 0} onClick={handleBack}>
                 Back
               </Button>
 
-              {isRunning && (
-                <p className="self-center text-xs text-muted-foreground">
-                  Editing is paused while the simulation runs.
-                </p>
-              )}
-
-              {runButton()}
+              <div className="flex gap-2">
+                {footerActions({ step, stepCount: steps.length, isRunning }).map(actionButton)}
+              </div>
             </div>
           </Form>
         </CardContent>
