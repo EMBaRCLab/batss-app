@@ -13,7 +13,7 @@ import { pipeline } from 'stream/promises'
 import type { ReadableStream as NodeReadableStream } from 'stream/web'
 
 // Same repository as `publish` in electron-builder.yml
-const RELEASE_DOWNLOAD_URL = 'https://github.com/SK-EMBaRCLab/batss-app/releases/download'
+const RELEASE_DOWNLOAD_URL = 'https://github.com/EMBaRCLab/batss-app/releases/download'
 
 /** The parts of latest-mac.yml (electron-updater's UpdateInfo) used here. */
 export type ReleaseInfo = {

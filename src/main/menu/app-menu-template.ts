@@ -11,7 +11,7 @@ import {
   toAccelerator
 } from '../../shared/app-menu'
 
-export const ISSUES_URL = 'https://github.com/SK-EMBaRCLab/batss-app/issues'
+export const ISSUES_URL = 'https://github.com/EMBaRCLab/batss-app/issues'
 export const BATSS_DOCS_URL = 'https://batss-dev.github.io/BATSS/'
 
 export type RecentMenuEntry = { id: string; name: string }

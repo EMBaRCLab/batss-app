@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 import { useUpdate } from '@/stores/update'
 
-const RELEASES_URL = 'https://github.com/SK-EMBaRCLab/batss-app/releases/latest'
+const RELEASES_URL = 'https://github.com/EMBaRCLab/batss-app/releases/latest'
 
 // Unlike AppBanner's R-package banner, update state doesn't need to
 // survive a restart — a plain in-memory dismiss key is enough.

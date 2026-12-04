@@ -15,9 +15,9 @@ A desktop application facilitating Adaptive Bayesian Clinical (ABC) Trial Design
 ![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-supported-blue.svg)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Latest Release](https://img.shields.io/github/v/release/SK-EMBaRCLab/batss-app)](https://github.com/SK-EMBaRCLab/batss-app/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/EMBaRCLab/batss-app)](https://github.com/EMBaRCLab/batss-app/releases/latest)
 
-**[⬇ Download the latest release](https://github.com/SK-EMBaRCLab/batss-app/releases/latest)**
+**[⬇ Download the latest release](https://github.com/EMBaRCLab/batss-app/releases/latest)**
 
 ---
 
