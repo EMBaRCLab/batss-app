@@ -1,5 +1,6 @@
 import type { SubmitHandler } from '@formisch/react'
 import { Form, getDeepErrorEntries, submit, useForm, validate } from '@formisch/react'
+import { FIELD_LABELS } from '@shared/field-labels'
 import { checkSimulationRunInput } from '@shared/simulation-input-schema'
 import type { DesignInput, SimulationRunInput } from '@shared/simulation-types'
 import { Info, Play, Square } from 'lucide-react'
@@ -58,14 +59,14 @@ type WizardStep = {
 const steps: WizardStep[] = [
   {
     id: 'outcome',
-    title: 'Outcome Type',
+    title: FIELD_LABELS.outcomeType,
     fields: ['outcomeType'],
     render: (form) => <OutcomeTypeSection form={form} />,
     help: (form) => <OutcomeTypeHelp form={form} />
   },
   {
     id: 'parameters',
-    title: 'Outcome Parameters',
+    title: 'Outcome parameters',
     fields: [
       'probability',
       'treatmentEffectType',
@@ -79,14 +80,14 @@ const steps: WizardStep[] = [
   },
   {
     id: 'sample-size',
-    title: 'Sample Size',
+    title: 'Sample size',
     fields: ['N', 'm0', 'm'],
     render: (form) => <SampleSizeSection form={form} />,
     help: () => <SampleSizeHelp />
   },
   {
     id: 'rules',
-    title: 'Decision Rules',
+    title: 'Decision rules',
     fields: ['decisionRules'],
     render: (form) => <DecisionRuleSection form={form} />,
     help: () => <DecisionRuleHelp />

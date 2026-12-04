@@ -2,7 +2,7 @@ import { useField } from '@formisch/react'
 import { FIELD_LABELS } from '@shared/field-labels'
 import { Fragment, type ReactElement } from 'react'
 
-import { getTreatmentEffectValueLabel, treatmentEffects } from '@/lib/design-options'
+import { treatmentEffects } from '@/lib/design-options'
 import type { SimulationFormStore } from '@/types/form-types'
 
 import { HelpPanel, HelpSection } from './help-panel'
@@ -15,8 +15,6 @@ export function OutcomeParametersHelp({
   const outcomeType = useField(form, {
     path: ['outcomeType']
   })
-  const treatmentEffectType = useField(form, { path: ['treatmentEffectType'] })
-  const valueLabel = getTreatmentEffectValueLabel(treatmentEffectType.input)
 
   if (outcomeType.input === 'binary') {
     return (
@@ -29,8 +27,15 @@ export function OutcomeParametersHelp({
           </p>
         </HelpSection>
 
+        {/* What the effect is, then each kind. The kinds stay a plain list
+            rather than blue headings of their own */}
         <HelpSection title={FIELD_LABELS.treatmentEffectType}>
-          <dl className="space-y-2">
+          <p className="pl-5 leading-relaxed">
+            The assumed size of the treatment effect used in the simulation. This value is often
+            based on previous research, clinical expertise, or the minimum improvement that would
+            justify adopting the treatment in practice
+          </p>
+          <dl className="space-y-2 pl-5">
             {treatmentEffects.map((effect) => (
               <Fragment key={effect.value}>
                 <dt className="font-medium text-muted-foreground">{effect.label}</dt>
@@ -38,14 +43,6 @@ export function OutcomeParametersHelp({
               </Fragment>
             ))}
           </dl>
-        </HelpSection>
-
-        <HelpSection title={valueLabel ?? FIELD_LABELS.treatmentEffect}>
-          <p className="pl-5 leading-relaxed">
-            The assumed size of the treatment effect used in the simulation. This value is often
-            based on previous research, clinical expertise, or the minimum improvement that would
-            justify adopting the treatment in practice
-          </p>
         </HelpSection>
       </HelpPanel>
     )

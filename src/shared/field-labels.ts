@@ -6,8 +6,8 @@ export const FIELD_LABELS = {
   outcomeType: 'Outcome type',
 
   probability: 'Control arm event probability',
-  treatmentEffectType: 'Treatment effect',
-  treatmentEffect: 'Treatment effect value',
+  treatmentEffectType: 'Target treatment effect',
+  treatmentEffect: 'Target treatment effect value',
 
   meanOutcome: 'Mean outcome in the control arm',
   sd: 'Standard deviation of the outcome',
