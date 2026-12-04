@@ -28,14 +28,6 @@ export function SampleSizeHelp(): ReactElement {
           on funding constraints.
         </p>
       </HelpSection>
-
-      <HelpSection title={FIELD_LABELS.R}>
-        <p className="pl-5 leading-relaxed">
-          The number of trial simulations used to evaluate the operating characteristics of the
-          design. At least 1,000 simulations are recommended for reliable estimates, but smaller
-          values may be useful during model development or tuning to reduce computation time.
-        </p>
-      </HelpSection>
     </HelpPanel>
   )
 }
