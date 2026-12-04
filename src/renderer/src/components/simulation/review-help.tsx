@@ -1,3 +1,4 @@
+import { FIELD_LABELS } from '@shared/field-labels'
 import { type ReactElement } from 'react'
 
 import { HelpPanel, HelpSection } from './help-panel'
@@ -26,6 +27,14 @@ export function ReviewHelp(): ReactElement {
           history and the Results pane opens.
         </li>
       </ol>
+
+      <HelpSection title={FIELD_LABELS.R}>
+        <p className="leading-relaxed">
+          The number of trial simulations used to evaluate the operating characteristics of the
+          design. At least 1,000 simulations are recommended for reliable estimates, but smaller
+          values may be useful during model development or tuning to reduce computation time.
+        </p>
+      </HelpSection>
 
       <HelpSection title="Keep your results">
         <p className="leading-relaxed">

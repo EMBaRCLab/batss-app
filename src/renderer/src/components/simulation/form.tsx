@@ -21,7 +21,7 @@ import { useSimulation } from '@/stores/simulation'
 import { SimulationFormStore } from '@/types/form-types'
 
 import { DecisionRuleHelp } from './decision-rule-help'
-import { type FooterAction, footerActions } from './footer-actions'
+import { enterKeyAction, type FooterAction, footerActions } from './footer-actions'
 import { FormLockedContext } from './form-locked'
 import { OutcomeParametersHelp } from './outcome-parameters-help'
 import { OutcomeParametersSection } from './outcome-parameters-section'
@@ -80,7 +80,7 @@ const steps: WizardStep[] = [
   {
     id: 'sample-size',
     title: 'Sample Size',
-    fields: ['N', 'm0', 'm', 'R'],
+    fields: ['N', 'm0', 'm'],
     render: (form) => <SampleSizeSection form={form} />,
     help: () => <SampleSizeHelp />
   },
@@ -95,7 +95,8 @@ const steps: WizardStep[] = [
     id: 'review',
     title: 'Review',
     helpTitle: 'What happens next',
-    fields: [],
+    // Edited here, by Run, as it decides how long a run takes
+    fields: ['R'],
     render: (form) => <ReviewSection form={form} />,
     help: () => <ReviewHelp />
   }
@@ -262,19 +263,19 @@ export function SimulationForm({
             onKeyDown={(event) => {
               if (event.key !== 'Enter') return
 
-              // Nothing to advance or submit while a run is in progress. Leave
-              // the default alone so Enter still activates a focused button
-              // (e.g. Cancel); every input is disabled, so it can't submit.
-              if (isRunning) return
+              const action = enterKeyAction({
+                step,
+                stepCount: steps.length,
+                isRunning,
+                inField: (event.target as HTMLElement).tagName === 'INPUT'
+              })
+              if (action === 'default') return
 
-              // Let Enter insert newlines in multi-line fields normally.
-              if ((event.target as HTMLElement).tagName === 'TEXTAREA') return
-
-              // Always route Enter through the same validate-then-advance
-              // path as the Next/Run button, instead of letting the browser
-              // decide whether to implicitly submit the native <form>.
+              // Never the browser's own submit of the native <form>: Enter
+              // either does nothing or goes through the same
+              // validate-then-advance path as the Next/Run button
               event.preventDefault()
-              void handlePrimaryAction()
+              if (action === 'primary') void handlePrimaryAction()
             }}
             className="flex min-h-0 flex-col"
           >

@@ -40,18 +40,6 @@ export function SampleSizeSection({ form }: { form: SimulationFormStore }): Reac
           step={1}
           className="max-w-lg"
         />
-
-        <div className="space-y-6 border-t pt-6">
-          <h3 className="font-semibold">Simulation Parameter</h3>
-          <NumericField
-            form={form}
-            path={['R']}
-            label={FIELD_LABELS.R}
-            min={1}
-            step={1}
-            className="max-w-lg"
-          />
-        </div>
       </div>
     </div>
   )
