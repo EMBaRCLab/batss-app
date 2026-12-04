@@ -1,6 +1,6 @@
 import { toBlob } from 'html-to-image'
 import { ImageDown, Minus, MoreHorizontal } from 'lucide-react'
-import { type ReactElement, useRef, useState } from 'react'
+import { type ReactElement, useRef } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -19,13 +19,13 @@ import { runExportFileName, saveExport } from '@/lib/download'
 import { requestFailed } from '@/lib/error-reference'
 import { hasSuperiorOutcome } from '@/lib/results-labels'
 import { useDesign, useSelectedEntry } from '@/stores/design'
+import { useResultsView } from '@/stores/results-view'
 
 import { ResultsBarChart } from './bar-chart'
 
 export function RunSummaryChart(): ReactElement | null {
-  const [options, setOptions] = useState({
-    reference: true
-  })
+  const showTargetLines = useResultsView((state) => state.showTargetLines)
+  const setShowTargetLines = useResultsView((state) => state.setShowTargetLines)
   const chartRef = useRef<HTMLDivElement>(null)
 
   const selectedEntry = useSelectedEntry()
@@ -95,10 +95,8 @@ export function RunSummaryChart(): ReactElement | null {
                   <DropdownMenuGroup>
                     <DropdownMenuLabel>Chart Options</DropdownMenuLabel>
                     <DropdownMenuCheckboxItem
-                      checked={options.reference}
-                      onCheckedChange={(checked) =>
-                        setOptions({ ...options, reference: checked === true })
-                      }
+                      checked={showTargetLines}
+                      onCheckedChange={(checked) => setShowTargetLines(checked === true)}
                     >
                       <Minus />
                       Reference Line
@@ -119,7 +117,7 @@ export function RunSummaryChart(): ReactElement | null {
 
       <CardContent>
         <div ref={chartRef}>
-          <ResultsBarChart data={result.chart} showRefLines={options.reference} />
+          <ResultsBarChart data={result.chart} showRefLines={showTargetLines} />
         </div>
       </CardContent>
     </Card>

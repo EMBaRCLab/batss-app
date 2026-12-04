@@ -40,6 +40,20 @@ describe('outcomeChartSvg', () => {
     expect(barOutcomes(svg)).not.toContain('Experimental Superior')
   })
 
+  test('draws the target lines when asked, as it does by default', () => {
+    const svg = outcomeChartSvg(BOTH_RULES, { targetLines: true })
+    expect(svg).toContain('Power Target (80%)')
+    expect(svg).toContain('Type I Error Target')
+  })
+
+  test('leaves the target lines and labels out when turned off, even with a superiority outcome', () => {
+    const svg = outcomeChartSvg(BOTH_RULES, { targetLines: false })
+    expect(svg).not.toContain('Power Target')
+    expect(svg).not.toContain('Type I Error Target')
+    expect(svg).not.toContain('stroke-dasharray')
+    expect(barOutcomes(svg)).toContain('Experimental Superior')
+  })
+
   test('labels the legend with reader-facing names while bars keep the raw keys', () => {
     const svg = outcomeChartSvg(BOTH_RULES)
     const texts = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((match) => match[1])

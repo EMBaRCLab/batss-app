@@ -3,12 +3,15 @@ import { Packer } from 'docx'
 import { strFromU8, unzipSync } from 'fflate'
 import { describe, expect, test } from 'vitest'
 
+import { calculateScenarioStats } from '@/lib/sample-size-stats'
+
 import { buildRunReport, type RunReportDetails } from './run-report'
 
 const DETAILS: RunReportDetails = {
   designName: 'My trial',
   appVersion: '6.2.0',
-  generatedAt: '2026-11-11T15:00:00.000Z'
+  generatedAt: '2026-11-11T15:00:00.000Z',
+  quantile: 0.5
 }
 
 const SUCCESS: SimulationResultEntry = {
@@ -104,10 +107,34 @@ describe('buildRunReport', () => {
     expect(xml).toContain('>0.750<')
     // Sample sizes: total mean under the null is (60 + 120 + 216) / 3
     expect(xml).toContain('>132<')
-    expect(xml).toContain('>90th percentile<')
+    expect(xml).toContain('>0.50 Quantile<')
     // Each line of the notes is its own paragraph
     expect(xml).toContain('>For the protocol<')
     expect(xml).toContain('>Second line<')
+  })
+
+  test('has the results page columns: no median or 90th percentile', async () => {
+    const xml = await documentXml(SUCCESS)
+    const columns = ['>Mean<', '>0.50 Quantile<', '>Minimum<', '>Maximum<']
+    const positions = columns.map((text) => xml.indexOf(text))
+    expect(positions.every((position) => position >= 0)).toBe(true)
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
+    expect(xml).not.toContain('>Median<')
+    expect(xml).not.toContain('90th percentile')
+  })
+
+  test('shows the chosen quantile in the header and the values', async () => {
+    if (SUCCESS.result.status !== 'success') throw new Error('fixture must be a success')
+    const { H0 } = SUCCESS.result.sampleSize
+    const median = calculateScenarioStats(H0, 0.5).total.quantile.toFixed(0)
+    const high = calculateScenarioStats(H0, 0.9).total.quantile.toFixed(0)
+    // The test only means something if the two differ
+    expect(high).not.toBe(median)
+
+    const xml = await documentXml(SUCCESS, { ...DETAILS, quantile: 0.9 })
+    expect(xml).toContain('>0.90 Quantile<')
+    expect(xml).not.toContain('>0.50 Quantile<')
+    expect(xml).toContain(`>${high}<`)
   })
 
   test("names outcomes for the reader, not by R's raw names", async () => {

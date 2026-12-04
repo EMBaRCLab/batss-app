@@ -15,12 +15,21 @@ export async function exportRunReport(
   {
     designName,
     designDescription,
-    appVersion
-  }: { designName: string; designDescription?: string; appVersion: string }
+    appVersion,
+    targetLines,
+    quantile
+  }: {
+    designName: string
+    designDescription?: string
+    appVersion: string
+    // As shown on the results page (see stores/results-view.ts)
+    targetLines: boolean
+    quantile: number
+  }
 ): Promise<boolean> {
   const chartPng =
     entry.result.status === 'success'
-      ? await svgToPng(outcomeChartSvg(entry.result.chart))
+      ? await svgToPng(outcomeChartSvg(entry.result.chart, { targetLines }))
       : undefined
 
   const document = buildRunReport(entry, {
@@ -28,7 +37,8 @@ export async function exportRunReport(
     designDescription,
     appVersion,
     generatedAt: new Date().toISOString(),
-    chartPng
+    chartPng,
+    quantile
   })
 
   return saveExport(
