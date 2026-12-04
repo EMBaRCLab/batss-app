@@ -7,7 +7,7 @@ export const navigationItems = [
     view: 'dashboard'
   },
   {
-    title: 'Run Simulation',
+    title: 'Set Design Parameters',
     icon: Play,
     view: 'simulation'
   },

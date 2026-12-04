@@ -9,7 +9,7 @@ export function SampleSizeSection({ form }: { form: SimulationFormStore }): Reac
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h3 className="font-semibold">Sample Size Parameters</h3>
+        <h3 className="font-semibold">Sample size parameters</h3>
         <p>
           The following inputs specify the sample size parameters for the full study rather than the
           number per arm.

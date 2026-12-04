@@ -1,4 +1,4 @@
-import { type ReactElement } from 'react'
+import { type CSSProperties, type ReactElement } from 'react'
 
 import { RunProgressPanel } from '@/components/common/run-progress-panel'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
@@ -15,7 +15,9 @@ export function AppLayout({ children }: { children: React.ReactNode }): ReactEle
     // fills what's left of it (min-h-0) rather than taking the window's
     // height itself, so a sidebar variant that adds margins around it
     // (inset adds 8px a side) doesn't make the page taller than the window
-    <SidebarProvider className="h-svh">
+    // A little wider than shadcn's 16rem so the longest label, "Set Design
+    // Parameters", fits in bold on wide fallback fonts
+    <SidebarProvider className="h-svh" style={{ '--sidebar-width': '17rem' } as CSSProperties}>
       <AppSidebar />
 
       <SidebarInset className="flex min-h-0 min-w-0 flex-col">

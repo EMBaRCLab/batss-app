@@ -99,7 +99,7 @@ export default function Simulation(): ReactElement {
         <Card className="shrink-0">
           <Collapsible open={logsOpen} onOpenChange={setLogsOpen}>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg">Simulation Progress</CardTitle>
+              <CardTitle className="text-lg">Simulation progress</CardTitle>
 
               <CollapsibleTrigger
                 render={

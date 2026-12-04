@@ -34,7 +34,7 @@ export const MENU_SHORTCUTS = {
 /** The pages the View menu opens, as the window's views name them. */
 export const MENU_VIEWS = [
   { view: 'dashboard', label: 'Dashboard', shortcut: MENU_SHORTCUTS['go-dashboard'] },
-  { view: 'simulation', label: 'Run Simulation' },
+  { view: 'simulation', label: 'Set Design Parameters' },
   { view: 'batch', label: 'Batch Processing' },
   { view: 'table', label: 'All Runs' },
   { view: 'results', label: 'Results' }

@@ -61,7 +61,7 @@ export function ReviewSection({ form }: { form: SimulationFormStore }): ReactEle
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-4">
-        <h3 className="font-semibold">Review Simulation Design</h3>
+        <h3 className="font-semibold">Review simulation design</h3>
       </div>
 
       <div className="space-y-2 text-sm text-muted-foreground">
@@ -71,7 +71,7 @@ export function ReviewSection({ form }: { form: SimulationFormStore }): ReactEle
           null treatment effect and (2) a target treatment effect. As each interim analysis takes
           around 5 seconds, running 1000 simulations for 5 planned interim analyses for the null and
           target scenarios could take up to 14 hours. This simulation time is split over the number
-          of cores, specified under Simulation Settings. We recommend lowering the number of
+          of cores, specified under Simulation settings. We recommend lowering the number of
           simulated trials to start and increasing the number when finalizing your design.
         </p>
         <p>
@@ -82,7 +82,7 @@ export function ReviewSection({ form }: { form: SimulationFormStore }): ReactEle
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Outcome Parameters</CardTitle>
+          <CardTitle className="text-base">Outcome parameters</CardTitle>
         </CardHeader>
         <CardContent className="text-sm">
           <ReviewList
@@ -96,7 +96,7 @@ export function ReviewSection({ form }: { form: SimulationFormStore }): ReactEle
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Sample Size</CardTitle>
+          <CardTitle className="text-base">Sample size</CardTitle>
         </CardHeader>
         <CardContent className="text-sm">
           <ReviewList
@@ -110,7 +110,7 @@ export function ReviewSection({ form }: { form: SimulationFormStore }): ReactEle
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Decision Rules</CardTitle>
+          <CardTitle className="text-base">Decision rules</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {ruleSummaries.map((rule) => (
@@ -128,7 +128,7 @@ export function ReviewSection({ form }: { form: SimulationFormStore }): ReactEle
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
-            Simulation Settings
+            Simulation settings
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">

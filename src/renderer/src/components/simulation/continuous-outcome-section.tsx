@@ -8,7 +8,7 @@ import { NumericField } from './numeric-field'
 export function ContinuousOutcomeSection({ form }: { form: SimulationFormStore }): ReactElement {
   return (
     <div className="space-y-6">
-      <h3 className="font-semibold">Continuous Outcome Parameters</h3>
+      <h3 className="font-semibold">Continuous outcome parameters</h3>
       <div className="space-y-6">
         <NumericField form={form} path={['meanOutcome']} label={FIELD_LABELS.meanOutcome} />
 
