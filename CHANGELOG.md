@@ -1,5 +1,38 @@
 # Changelog
 
+## [6.5.0](https://github.com/EMBaRCLab/batss-app/compare/v6.4.0...v6.5.0) (2026-12-04)
+
+
+### Features
+
+* **about:** shorten the project lead credit ([af41eb9](https://github.com/EMBaRCLab/batss-app/commit/af41eb9c6393e8bef21c8d03bd8ac971004d55d4)), closes [#131](https://github.com/EMBaRCLab/batss-app/issues/131)
+* **app:** remove the ABC-INLA label and the Runtime ready banner ([de10df9](https://github.com/EMBaRCLab/batss-app/commit/de10df9986fae0f65ac9640aa8f0c1edb82a1f5b)), closes [#116](https://github.com/EMBaRCLab/batss-app/issues/116)
+* **dashboard:** update the description prompt and subtitle, use sentence case ([0e644e8](https://github.com/EMBaRCLab/batss-app/commit/0e644e8fddc0ac2b06d616f058858cd9c972bd29)), closes [#119](https://github.com/EMBaRCLab/batss-app/issues/119)
+* **decision-rules:** update the description ([3069ba1](https://github.com/EMBaRCLab/batss-app/commit/3069ba13a84d189116cb2f75537f25dc32d28a85)), closes [#123](https://github.com/EMBaRCLab/batss-app/issues/123)
+* **results:** remove the outcome icon from the run list ([56f49ba](https://github.com/EMBaRCLab/batss-app/commit/56f49bae1a382faeee396d2d639c2e83233104f8)), closes [#127](https://github.com/EMBaRCLab/batss-app/issues/127)
+* **results:** rename the runs table and start-from buttons ([831d060](https://github.com/EMBaRCLab/batss-app/commit/831d06083087b0ed1e5016a91e5c5626497b3588)), closes [#127](https://github.com/EMBaRCLab/batss-app/issues/127)
+* **results:** rename the trial results and update the card text ([d4a36d8](https://github.com/EMBaRCLab/batss-app/commit/d4a36d87566d5c6059b60fb61ed18a7827600055)), closes [#128](https://github.com/EMBaRCLab/batss-app/issues/128)
+* **results:** split the exports and show the R script in the app ([3d28217](https://github.com/EMBaRCLab/batss-app/commit/3d28217a4bb4f62a5646fd07ac21abf3879fb3cd))
+* **results:** split the exports and show the R script in the app ([b4b7495](https://github.com/EMBaRCLab/batss-app/commit/b4b749562e1ec08958fbed1c4db03c84d56d3f54))
+* **review:** update the run-time text, side pane and run button ([38565f6](https://github.com/EMBaRCLab/batss-app/commit/38565f645c9209651b2ef2eea82e30490f1e8997)), closes [#124](https://github.com/EMBaRCLab/batss-app/issues/124)
+* **runtime:** explain BATSS on the loading screen ([9009637](https://github.com/EMBaRCLab/batss-app/commit/900963751318608b86f1baf9ca1885036e8c8e63)), closes [#117](https://github.com/EMBaRCLab/batss-app/issues/117)
+* **simulation:** add the outcome parameters intro and Target treatment effect ([10ea538](https://github.com/EMBaRCLab/batss-app/commit/10ea538e90223fa07ef6d3dba68700dd7ab0b94b))
+* **simulation:** name the target and null scenarios in progress ([0aa4f75](https://github.com/EMBaRCLab/batss-app/commit/0aa4f7525143bbdf1b506c97680ee8aa112a27a5)), closes [#126](https://github.com/EMBaRCLab/batss-app/issues/126)
+* **simulation:** set the number of simulated trials on the Review step ([33f4309](https://github.com/EMBaRCLab/batss-app/commit/33f4309ec5d64c49e07462a7f0835720d495fc87))
+* **simulation:** set the number of simulated trials on the Review step ([b4a9b95](https://github.com/EMBaRCLab/batss-app/commit/b4a9b9539418d57c1e2a5d6a8cc72fcfcced5dba))
+* **table:** rename the runs table to All Runs, spell out standard deviation ([cf397d1](https://github.com/EMBaRCLab/batss-app/commit/cf397d11e92c03b749b91c4da0806a543d522be8)), closes [#129](https://github.com/EMBaRCLab/batss-app/issues/129)
+* **welcome:** update the welcome text ([2f86623](https://github.com/EMBaRCLab/batss-app/commit/2f86623ed46906c36a1503672e7151d8e1f7866b)), closes [#118](https://github.com/EMBaRCLab/batss-app/issues/118)
+
+
+### Bug Fixes
+
+* **results:** keep the rename field clear of the run details ([6be799a](https://github.com/EMBaRCLab/batss-app/commit/6be799a98b137de4c64130be10885d7f2557d9e9))
+* **results:** let the run header buttons wrap on narrow windows ([388905c](https://github.com/EMBaRCLab/batss-app/commit/388905c2d665c1d04c5b11c30f1ea3417fbf051d)), closes [#127](https://github.com/EMBaRCLab/batss-app/issues/127)
+* **results:** make the Word report follow the chart and quantile settings ([17ca48e](https://github.com/EMBaRCLab/batss-app/commit/17ca48e813e3c78ec11cb0e2867e1851eecc1aaf))
+* **results:** make the Word report follow the chart and quantile settings ([2c9d3a0](https://github.com/EMBaRCLab/batss-app/commit/2c9d3a0209e41955c854880eba68835ce296d1c9))
+* **simulation:** keep Next while a simulation runs ([d8d9daa](https://github.com/EMBaRCLab/batss-app/commit/d8d9daa42d03bba7279ad815a2f7ab855491f6d7))
+* **simulation:** keep Next while a simulation runs ([0f655d7](https://github.com/EMBaRCLab/batss-app/commit/0f655d7fc2b1e8fb1f97252eae7294ea82705bba))
+
 ## [6.4.0](https://github.com/SK-EMBaRCLab/batss-app/compare/v6.3.0...v6.4.0) (2026-11-16)
 
 
