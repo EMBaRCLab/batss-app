@@ -7,6 +7,7 @@ import { runRScript } from '@shared/r-script'
 import type { SimulationResultEntry } from '@shared/simulation-types'
 import {
   AlignmentType,
+  BorderStyle,
   Document,
   Footer,
   HeadingLevel,
@@ -54,6 +55,44 @@ const CHART_IMAGE_HEIGHT = (CHART_IMAGE_WIDTH * CHART_HEIGHT) / CHART_WIDTH
 
 const HEADER_SHADING = { type: ShadingType.CLEAR, color: 'auto', fill: 'E7E9EA' }
 
+// The chart's own text colours (outcome-chart-svg.ts), so the text and
+// the chart read as one document
+const TEXT = '081E24'
+const MUTED = '5F6B70'
+
+// Thin grey lines between rows only, and room inside each cell (twips)
+const RULE = { style: BorderStyle.SINGLE, size: 4, color: 'BFC5C8' }
+const NO_RULE = { style: BorderStyle.NONE, size: 0, color: 'auto' }
+const TABLE_BORDERS = {
+  top: RULE,
+  bottom: RULE,
+  insideHorizontal: RULE,
+  left: NO_RULE,
+  right: NO_RULE,
+  insideVertical: NO_RULE
+}
+const CELL_MARGINS = { top: 60, bottom: 60, left: 115, right: 115 }
+
+// Arial like the chart, with space between paragraphs and more above a
+// heading than below, so each heading sits with what it introduces
+const STYLES = {
+  default: {
+    document: {
+      run: { font: 'Arial', size: 21, color: TEXT },
+      paragraph: { spacing: { after: 120, line: 276 } }
+    },
+    title: { run: { size: 40, bold: true, color: TEXT }, paragraph: { spacing: { after: 80 } } },
+    heading1: {
+      run: { size: 28, bold: true, color: TEXT },
+      paragraph: { spacing: { before: 360, after: 120 }, keepNext: true, keepLines: true }
+    },
+    heading2: {
+      run: { size: 23, bold: true, color: TEXT },
+      paragraph: { spacing: { before: 240, after: 80 }, keepNext: true, keepLines: true }
+    }
+  }
+}
+
 // Control characters aren't allowed in a Word file's XML, and a line
 // break only belongs where the text is split into paragraphs
 const plain = (text: string): string =>
@@ -70,20 +109,36 @@ const heading = (
   level: (typeof HeadingLevel)[keyof typeof HeadingLevel]
 ): Paragraph => new Paragraph({ heading: level, children: [new TextRun(text)] })
 
-const paragraph = (text: string): Paragraph => new Paragraph({ children: [new TextRun(text)] })
+const paragraph = (text: string, { keepNext = false } = {}): Paragraph =>
+  new Paragraph({ keepNext, children: [new TextRun(text)] })
 
 // Each line of a longer text (the notes) as its own paragraph
 const paragraphs = (text: string): Paragraph[] =>
-  text.split(/\r?\n/).map(plain).filter(Boolean).map(paragraph)
+  text
+    .split(/\r?\n/)
+    .map(plain)
+    .filter(Boolean)
+    .map((line) => paragraph(line))
 
-/** A table with a shaded header row; numbers right-aligned from `numbersFrom`. */
-function table(header: string[], rows: string[][], numbersFrom = header.length): Table {
+/**
+ * A table with a shaded header row; numbers right-aligned from
+ * `numbersFrom`. `keepWithNext` keeps the whole table on the page of
+ * what follows it (the outcome chart).
+ */
+function table(
+  header: string[],
+  rows: string[][],
+  numbersFrom = header.length,
+  { keepWithNext = false } = {}
+): Table {
   const cell = (text: string, column: number, isHeader: boolean): TableCell =>
     new TableCell({
       shading: isHeader ? HEADER_SHADING : undefined,
       children: [
         new Paragraph({
           alignment: column >= numbersFrom ? AlignmentType.RIGHT : AlignmentType.LEFT,
+          // The cell margins space the rows, not the paragraph spacing
+          spacing: { after: 0, line: 240 },
           children: [new TextRun({ text, bold: isHeader })]
         })
       ]
@@ -91,17 +146,30 @@ function table(header: string[], rows: string[][], numbersFrom = header.length):
 
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: TABLE_BORDERS,
+    margins: CELL_MARGINS,
     rows: [
       new TableRow({
         tableHeader: true,
+        keepNext: true,
         children: header.map((text, column) => cell(text, column, true))
       }),
       ...rows.map(
-        (row) => new TableRow({ children: row.map((text, column) => cell(text, column, false)) })
+        (row, index) =>
+          new TableRow({
+            keepNext: keepWithNext || index < rows.length - 1,
+            children: row.map((text, column) => cell(text, column, false))
+          })
       )
     ]
   })
 }
+
+const meta = (parts: (string | false | null | undefined)[], after: number): Paragraph =>
+  new Paragraph({
+    spacing: { after },
+    children: [new TextRun({ text: parts.filter(Boolean).join(' · '), color: MUTED, size: 19 })]
+  })
 
 function titleBlock(entry: SimulationResultEntry, details: RunReportDetails): Paragraph[] {
   const createdAt = formatRunDate(entry.createdAt)
@@ -117,13 +185,18 @@ function titleBlock(entry: SimulationResultEntry, details: RunReportDetails): Pa
       children: [new TextRun(plain(details.designName) || 'Design')]
     }),
     ...paragraphs(details.designDescription ?? ''),
-    ...(entry.name ? [heading(plain(entry.name), HeadingLevel.HEADING_2)] : []),
-    paragraph(
-      [`Run of ${createdAt}`, runStatusLabel(entry.result.status), duration]
-        .filter(Boolean)
-        .join(' · ')
-    ),
-    paragraph(versions.filter(Boolean).join(' · '))
+    // A subtitle rather than a heading: it comes before the first section
+    ...(entry.name
+      ? [
+          new Paragraph({
+            spacing: { before: 120, after: 40 },
+            children: [new TextRun({ text: plain(entry.name), bold: true, size: 26 })]
+          })
+        ]
+      : []),
+    // The run's details, smaller and close together
+    meta([`Run of ${createdAt}`, runStatusLabel(entry.result.status), duration], 0),
+    meta(versions, 240)
   ]
 }
 
@@ -178,6 +251,7 @@ function resultsSections(
     ? [
         new Paragraph({
           alignment: AlignmentType.CENTER,
+          spacing: { before: 240 },
           children: [
             new ImageRun({
               type: 'png',
@@ -223,11 +297,15 @@ function resultsSections(
 
   return [
     heading('Outcome probabilities', HeadingLevel.HEADING_1),
-    paragraph('The share of simulated trials ending in each outcome, under each scenario.'),
+    // The heading, table and chart on one page
+    paragraph('The share of simulated trials ending in each outcome, under each scenario.', {
+      keepNext: true
+    }),
     table(
       ['Trial outcome', ...SIMULATION_SCENARIOS.map((scenario) => SCENARIO_LABELS[scenario])],
       outcomeRows,
-      1
+      1,
+      { keepWithNext: chart.length > 0 }
     ),
     ...chart,
     heading('Sample sizes', HeadingLevel.HEADING_1),
@@ -271,7 +349,7 @@ function appendix(entry: SimulationResultEntry, details: RunReportDetails): Para
       .map(
         (line) =>
           new Paragraph({
-            spacing: { after: 0 },
+            spacing: { after: 0, line: 240 },
             children: [new TextRun({ text: line, font: 'Courier New', size: 16 })]
           })
       )
@@ -282,6 +360,7 @@ function appendix(entry: SimulationResultEntry, details: RunReportDetails): Para
 export function buildRunReport(entry: SimulationResultEntry, details: RunReportDetails): Document {
   return new Document({
     creator: 'BATSS Studio',
+    styles: STYLES,
     title: `${plain(details.designName) || 'Design'} – report`,
     sections: [
       {
@@ -298,7 +377,9 @@ export function buildRunReport(entry: SimulationResultEntry, details: RunReportD
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    children: ['Page ', PageNumber.CURRENT, ' of ', PageNumber.TOTAL_PAGES]
+                    children: ['Page ', PageNumber.CURRENT, ' of ', PageNumber.TOTAL_PAGES],
+                    size: 18,
+                    color: MUTED
                   })
                 ]
               })
