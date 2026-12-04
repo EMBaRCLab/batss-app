@@ -17,6 +17,7 @@ import { formatRunDate, formatRunDuration } from '@/lib/run-format'
 import { runStatusLabel } from '@/lib/run-status'
 import { useDesign, useSelectedEntry } from '@/stores/design'
 import { useEngine } from '@/stores/engine'
+import { useResultsView } from '@/stores/results-view'
 import { useRuntime } from '@/stores/runtime'
 
 import { ConfirmDeleteRuns } from './confirm-delete-runs'
@@ -44,6 +45,8 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
   const engineBusy = useEngine((state) => state.busy)
   const busy = engineBusy !== 'idle'
   const startFromRun = useDesign((state) => state.startFromRun)
+  const targetLines = useResultsView((state) => state.showTargetLines)
+  const quantile = useResultsView((state) => state.quantile)
 
   const [confirming, setConfirming] = useState(false)
   const [showingScript, setShowingScript] = useState(false)
@@ -101,7 +104,14 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
   // Any run: a failed one's report has its design and the error
   const exportReport = async (): Promise<void> => {
     try {
-      await exportRunReport(entry, { designName, designDescription, appVersion })
+      // With the chart's lines and the quantile as the page shows them
+      await exportRunReport(entry, {
+        designName,
+        designDescription,
+        appVersion,
+        targetLines,
+        quantile
+      })
     } catch (error) {
       const failure = requestFailed(error, 'report export', 'Try again.')
       toast.add({

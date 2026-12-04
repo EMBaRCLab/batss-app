@@ -1,6 +1,6 @@
 import { SCENARIO_OF } from '@shared/design-rules'
 import { SampleSizeData } from '@shared/simulation-types'
-import { type ReactElement, useId, useMemo, useState } from 'react'
+import { type ReactElement, useId, useMemo } from 'react'
 
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/table'
 import { SCENARIO_LABELS } from '@/lib/results-labels'
 import { calculateScenarioStats } from '@/lib/sample-size-stats'
+import { useResultsView } from '@/stores/results-view'
 
 function ScenarioTable({
   title,
@@ -68,7 +69,8 @@ function ScenarioTable({
 }
 
 export function SampleSizeTable({ sampleSize }: { sampleSize: SampleSizeData }): ReactElement {
-  const [quantile, setQuantile] = useState(0.5)
+  const quantile = useResultsView((state) => state.quantile)
+  const setQuantile = useResultsView((state) => state.setQuantile)
   const labelId = useId()
   const h0Stats = useMemo(
     () => calculateScenarioStats(sampleSize.H0, quantile),

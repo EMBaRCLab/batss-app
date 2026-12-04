@@ -39,8 +39,14 @@ const percent = (share: number): string => `${Math.round(share * 100)}%`
 // Numbers kept short in the SVG text
 const px = (value: number): string => String(Math.round(value * 10) / 10)
 
-/** The run's outcome shares by scenario as a stacked bar chart, as SVG text. */
-export function outcomeChartSvg(chart: readonly SimulationChartRow[]): string {
+/**
+ * The run's outcome shares by scenario as a stacked bar chart, as SVG
+ * text. `targetLines` follows the results page's Reference Line option.
+ */
+export function outcomeChartSvg(
+  chart: readonly SimulationChartRow[],
+  { targetLines = true }: { targetLines?: boolean } = {}
+): string {
   const plotWidth = CHART_WIDTH - PLOT.left - PLOT.right
   const plotHeight = CHART_HEIGHT - PLOT.top - PLOT.bottom
   const y = (share: number): number => PLOT.top + plotHeight * (1 - share)
@@ -82,7 +88,7 @@ export function outcomeChartSvg(chart: readonly SimulationChartRow[]): string {
   })
 
   // The targets for the superior bar, only when trials could stop for it
-  if (hasSuperiorOutcome(chart)) {
+  if (targetLines && hasSuperiorOutcome(chart)) {
     const lines = [
       { at: TYPE_I_ERROR_TARGET, colour: TYPE_I_ERROR_COLOUR, label: 'Type I Error Target' },
       { at: POWER_TARGET, colour: TEXT, label: 'Power Target' }

@@ -39,6 +39,8 @@ export type RunReportDetails = {
   generatedAt: string
   // The outcome chart as PNG bytes, for a successful run
   chartPng?: Uint8Array
+  // The sample size quantile chosen on the results page, from 0 to 1
+  quantile: number
 }
 
 // US Letter, 8.5 × 11 inches with 1 inch margins, in twentieths of a point
@@ -151,7 +153,7 @@ function designSection(entry: SimulationResultEntry): (Paragraph | Table)[] {
 
 function resultsSections(
   entry: SimulationResultEntry,
-  chartPng: Uint8Array | undefined
+  { chartPng, quantile }: RunReportDetails
 ): (Paragraph | Table)[] {
   const { result } = entry
   if (result.status !== 'success') {
@@ -195,8 +197,7 @@ function resultsSections(
 
   const sampleSizeTables = SIMULATION_SCENARIOS.flatMap((scenario) => {
     const data = scenario === 'Null Effect' ? result.sampleSize.H0 : result.sampleSize.H1
-    const median = calculateScenarioStats(data, 0.5)
-    const p90 = calculateScenarioStats(data, 0.9)
+    const stats = calculateScenarioStats(data, quantile)
     const groups = [
       ['Total', 'total'],
       ['Control', 'control'],
@@ -206,14 +207,14 @@ function resultsSections(
     return [
       heading(SCENARIO_LABELS[scenario], HeadingLevel.HEADING_2),
       table(
-        ['', 'Mean', 'Median', '90th percentile', 'Minimum', 'Maximum'],
+        // The same columns as the results page's table
+        ['', 'Mean', `${quantile.toFixed(2)} Quantile`, 'Minimum', 'Maximum'],
         groups.map(([label, key]) => [
           label,
-          median[key].mean.toFixed(0),
-          median[key].quantile.toFixed(0),
-          p90[key].quantile.toFixed(0),
-          median[key].minimum.toFixed(0),
-          median[key].maximum.toFixed(0)
+          stats[key].mean.toFixed(0),
+          stats[key].quantile.toFixed(0),
+          stats[key].minimum.toFixed(0),
+          stats[key].maximum.toFixed(0)
         ]),
         1
       )
@@ -310,7 +311,7 @@ export function buildRunReport(entry: SimulationResultEntry, details: RunReportD
             ? [heading('Notes', HeadingLevel.HEADING_1), ...paragraphs(entry.notes)]
             : []),
           ...designSection(entry),
-          ...resultsSections(entry, details.chartPng),
+          ...resultsSections(entry, details),
           ...aboutSection(details),
           ...appendix(entry, details)
         ]
