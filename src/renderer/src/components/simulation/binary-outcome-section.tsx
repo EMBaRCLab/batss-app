@@ -6,6 +6,7 @@ import { getTreatmentEffectValueLabel, treatmentEffects } from '@/lib/design-opt
 import type { SimulationFormStore } from '@/types/form-types'
 
 import { NumericField } from './numeric-field'
+import { OutcomeParametersIntro } from './outcome-parameters-intro'
 import { SelectField } from './select-field'
 
 export function BinaryOutcomeSection({ form }: { form: SimulationFormStore }): ReactElement {
@@ -15,7 +16,10 @@ export function BinaryOutcomeSection({ form }: { form: SimulationFormStore }): R
 
   return (
     <div className="space-y-6">
-      <h3 className="font-semibold">Binary outcome parameters</h3>
+      <div className="space-y-2">
+        <h3 className="font-semibold">Binary outcome parameters</h3>
+        <OutcomeParametersIntro />
+      </div>
       <div className="space-y-6">
         <NumericField
           form={form}
@@ -32,7 +36,7 @@ export function BinaryOutcomeSection({ form }: { form: SimulationFormStore }): R
             <SelectField
               field={field}
               label={FIELD_LABELS.treatmentEffectType}
-              description="Difference between treatment arm and control arm"
+              description="Anticipated difference between treatment arm and control arm"
               placeholder="Select effect type"
               options={treatmentEffects}
               className="max-w-lg"
