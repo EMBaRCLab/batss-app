@@ -29,7 +29,7 @@ export function ResultsEmpty(): ReactElement {
         <EmptyContent className="flex-row gap-2 justify-center">
           <Button onClick={() => navigate('simulation')}>
             <Play className="mr-2 h-4 w-4" />
-            Run Simulation
+            Set Design Parameters
           </Button>
           <Button variant="outline" onClick={() => void loadDesign()}>
             Load Design

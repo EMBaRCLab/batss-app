@@ -48,7 +48,7 @@ export default function Dashboard(): ReactElement | null {
             <EmptyContent>
               <Button onClick={() => navigate('simulation')}>
                 <Play className="mr-2 h-4 w-4" />
-                Run Simulation
+                Set Design Parameters
               </Button>
             </EmptyContent>
           </Empty>
