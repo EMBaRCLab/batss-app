@@ -51,7 +51,7 @@ describe('appMenuTemplate', () => {
     expect(appMenuTemplate(options()).map(labelOf)).toEqual([
       'BATSS Studio',
       'File',
-      'editMenu',
+      'Edit',
       'View',
       'windowMenu',
       'help'
@@ -60,7 +60,7 @@ describe('appMenuTemplate', () => {
 
   test('on Windows and Linux, puts Settings and Exit in File, and About in Help', () => {
     const template = appMenuTemplate(options({ platform: 'win32' }))
-    expect(template.map(labelOf)).toEqual(['File', 'editMenu', 'View', 'help'])
+    expect(template.map(labelOf)).toEqual(['File', 'Edit', 'View', 'help'])
     expect(menu(template, 'File').map(labelOf)).toEqual(
       expect.arrayContaining(['Settings', 'Exit'])
     )
@@ -68,11 +68,64 @@ describe('appMenuTemplate', () => {
   })
 
   test('has Reload and the developer tools only in a development build', () => {
-    expect(everything(appMenuTemplate(options()))).not.toContain('toggleDevTools')
+    expect(everything(appMenuTemplate(options()))).not.toContain('Toggle developer tools')
     expect(everything(appMenuTemplate(options()))).not.toContain('reload')
 
     const development = everything(appMenuTemplate(options({ isDevelopment: true })))
-    expect(development).toEqual(expect.arrayContaining(['reload', 'toggleDevTools']))
+    expect(development).toEqual(
+      expect.arrayContaining(['reload', 'Force reload', 'Toggle developer tools'])
+    )
+  })
+
+  test('lists the Edit menu items in order, with Paste and match style only on macOS', () => {
+    const roles = (platform: NodeJS.Platform): (string | undefined)[] =>
+      menu(appMenuTemplate(options({ platform })), 'Edit').map((entry) => entry.role ?? entry.type)
+
+    expect(roles('darwin')).toEqual([
+      'undo',
+      'redo',
+      'separator',
+      'cut',
+      'copy',
+      'paste',
+      'pasteAndMatchStyle',
+      'delete',
+      'separator',
+      'selectAll'
+    ])
+    expect(roles('win32')).not.toContain('pasteAndMatchStyle')
+
+    const edit = menu(appMenuTemplate(options()), 'Edit')
+    expect(edit.find((entry) => entry.role === 'pasteAndMatchStyle')?.label).toBe(
+      'Paste and match style'
+    )
+    expect(edit.find((entry) => entry.role === 'selectAll')?.label).toBe('Select all')
+  })
+
+  test('labels the View zoom and window items in sentence case', () => {
+    const view = menu(appMenuTemplate(options({ isDevelopment: true })), 'View')
+    const labelFor = (role: string): string | undefined =>
+      view.find((entry) => entry.role === role)?.label
+
+    expect(labelFor('resetZoom')).toBe('Actual size')
+    expect(labelFor('zoomIn')).toBe('Zoom in')
+    expect(labelFor('zoomOut')).toBe('Zoom out')
+    expect(labelFor('togglefullscreen')).toBe('Toggle full screen')
+    expect(labelFor('forceReload')).toBe('Force reload')
+    expect(labelFor('toggleDevTools')).toBe('Toggle developer tools')
+  })
+
+  test('has no title-case labels in the View and Edit menus', () => {
+    for (const platform of ['darwin', 'win32'] as const) {
+      const template = appMenuTemplate(options({ platform, isDevelopment: true }))
+      const labels = [...menu(template, 'View'), ...menu(template, 'Edit')]
+        .map((entry) => entry.label)
+        .filter((label): label is string => label !== undefined)
+
+      // A capital after the first word, apart from the product name
+      const titleCase = labels.filter((label) => /\s[A-Z]/.test(label.replaceAll('BATSS', 'batss')))
+      expect(titleCase).toEqual([])
+    }
   })
 
   test('greys out the commands the app has greyed out, and the pages without a design', () => {

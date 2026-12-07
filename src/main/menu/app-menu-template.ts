@@ -108,8 +108,27 @@ export function appMenuTemplate(options: AppMenuOptions): Item[] {
     ]
   }
 
-  // Cut, copy and paste in text boxes go through these on macOS
-  const editMenu: Item = { role: 'editMenu' }
+  // Cut, copy and paste in text boxes go through these on macOS. Listed
+  // rather than the editMenu role, whose labels are in title case; the
+  // app's own menus are in sentence case. (The macOS app and Window menus
+  // keep the system's names, as every Mac app shows them.)
+  const editMenu: Item = {
+    label: 'Edit',
+    submenu: [
+      { role: 'undo' },
+      { role: 'redo' },
+      separator,
+      { role: 'cut' },
+      { role: 'copy' },
+      { role: 'paste' },
+      ...(mac
+        ? [{ role: 'pasteAndMatchStyle', label: 'Paste and match style' } satisfies Item]
+        : []),
+      { role: 'delete' },
+      separator,
+      { role: 'selectAll', label: 'Select all' }
+    ]
+  }
 
   const viewMenu: Item = {
     label: 'View',
@@ -123,19 +142,19 @@ export function appMenuTemplate(options: AppMenuOptions): Item[] {
       separator,
       command('open-command-palette', 'Command palette…', MENU_SHORTCUTS['open-command-palette']),
       separator,
-      { role: 'resetZoom' },
-      { role: 'zoomIn' },
-      { role: 'zoomOut' },
+      { role: 'resetZoom', label: 'Actual size' },
+      { role: 'zoomIn', label: 'Zoom in' },
+      { role: 'zoomOut', label: 'Zoom out' },
       separator,
-      { role: 'togglefullscreen' },
+      { role: 'togglefullscreen', label: 'Toggle full screen' },
       // Reload throws away unsaved work without asking, and the developer
       // tools are no place for users: development builds only
       ...(isDevelopment
         ? [
             separator,
             { role: 'reload' } satisfies Item,
-            { role: 'forceReload' } satisfies Item,
-            { role: 'toggleDevTools' } satisfies Item
+            { role: 'forceReload', label: 'Force reload' } satisfies Item,
+            { role: 'toggleDevTools', label: 'Toggle developer tools' } satisfies Item
           ]
         : [])
     ]
