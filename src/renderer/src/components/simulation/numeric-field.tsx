@@ -40,16 +40,21 @@ export function NumericField({
     <FormischField of={form} path={path}>
       {(field) => (
         <ValidatedField field={field} className={className}>
-          <FieldLabel htmlFor={id}>{label}</FieldLabel>
+          {(errorProps) => (
+            <>
+              <FieldLabel htmlFor={id}>{label}</FieldLabel>
 
-          <Input
-            {...field.props}
-            {...inputProps}
-            id={id}
-            type="number"
-            value={field.input ?? ''}
-            onChange={(event) => field.onChange(event.target.value)}
-          />
+              <Input
+                {...field.props}
+                {...inputProps}
+                {...errorProps}
+                id={id}
+                type="number"
+                value={field.input ?? ''}
+                onChange={(event) => field.onChange(event.target.value)}
+              />
+            </>
+          )}
         </ValidatedField>
       )}
     </FormischField>

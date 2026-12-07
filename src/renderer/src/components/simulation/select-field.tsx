@@ -52,48 +52,62 @@ export function SelectField<T extends string>({
 }): ReactElement {
   const locked = useFormLocked()
   const labelId = useId()
+  const descriptionId = useId()
   const selected = options.find((option) => option.value === field.input)
 
   return (
     <ValidatedField field={field} className={className}>
-      <FieldLabel id={labelId}>{label}</FieldLabel>
-      {description && <FieldDescription>{description}</FieldDescription>}
+      {(errorProps) => (
+        <>
+          <FieldLabel id={labelId}>{label}</FieldLabel>
+          {description && <FieldDescription id={descriptionId}>{description}</FieldDescription>}
 
-      <Select
-        disabled={locked}
-        value={field.input ?? ''}
-        onValueChange={(value) => {
-          const option = options.find((candidate) => candidate.enabled && candidate.value === value)
-          if (option) field.onChange(option.value)
-        }}
-      >
-        <SelectTrigger
-          aria-labelledby={labelId}
-          // formisch's focus and blur: mark the choice touched, so its
-          // error shows once used (see step-errors.ts)
-          onFocus={field.props.onFocus}
-          onBlur={field.props.onBlur}
-          // Registers the trigger so a blocked Next can focus this choice.
-          // formisch types it for inputs only, but only ever focuses it
-          ref={(element) => field.props.ref(element as FieldElement | null)}
-        >
-          <SelectValue placeholder={placeholder}>{selected?.label}</SelectValue>
-        </SelectTrigger>
+          <Select
+            disabled={locked}
+            value={field.input ?? ''}
+            onValueChange={(value) => {
+              const option = options.find(
+                (candidate) => candidate.enabled && candidate.value === value
+              )
+              if (option) field.onChange(option.value)
+            }}
+          >
+            <SelectTrigger
+              {...errorProps}
+              aria-labelledby={labelId}
+              // The help text, then the error if there is one
+              aria-describedby={
+                [description && descriptionId, errorProps['aria-describedby']]
+                  .filter(Boolean)
+                  .join(' ') || undefined
+              }
+              // formisch's focus and blur: mark the choice touched, so its
+              // error shows once used (see step-errors.ts)
+              onFocus={field.props.onFocus}
+              onBlur={field.props.onBlur}
+              // Registers the trigger so a blocked Next can focus this choice.
+              // formisch types it for inputs only, but only ever focuses it
+              ref={(element) => field.props.ref(element as FieldElement | null)}
+            >
+              <SelectValue placeholder={placeholder}>{selected?.label}</SelectValue>
+            </SelectTrigger>
 
-        <SelectContent>
-          {options.map((option) => (
-            <SelectItem key={option.value} value={option.value} disabled={!option.enabled}>
-              {optionLabel(option)}
-            </SelectItem>
-          ))}
+            <SelectContent>
+              {options.map((option) => (
+                <SelectItem key={option.value} value={option.value} disabled={!option.enabled}>
+                  {optionLabel(option)}
+                </SelectItem>
+              ))}
 
-          {upcoming.map((name) => (
-            <SelectItem key={name} value={`upcoming:${name}`} disabled>
-              {optionLabel({ label: name, enabled: false })}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+              {upcoming.map((name) => (
+                <SelectItem key={name} value={`upcoming:${name}`} disabled>
+                  {optionLabel({ label: name, enabled: false })}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </>
+      )}
     </ValidatedField>
   )
 }
