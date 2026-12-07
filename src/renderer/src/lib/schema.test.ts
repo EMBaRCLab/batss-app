@@ -219,6 +219,96 @@ describe('designSchema (the simulation form)', () => {
         expect(problems({ ...BINARY, decisionRules })).toEqual([])
       })
     })
+
+    describe('when they are reported', () => {
+      const burnIn = 'N: Maximum sample size must be greater than the burn-in sample size.'
+      const interim =
+        'm: Patients between interim analyses must be less than the maximum sample size minus the burn-in sample size.'
+      const margin =
+        'decisionRules.0.margin: Superiority margin must be greater than 0 for an odds ratio.'
+      const overlap =
+        'decisionRules.1.threshold: Futility cutoff must be less than the superiority cutoff when both rules use the same margin.'
+
+      test('the burn-in check shows even while the rest of the form is empty', () => {
+        const form = { ...BINARY, R: undefined, decisionRules: [], N: '10', m0: '20' }
+        expect(problems(form)).toContain(burnIn)
+      })
+
+      test('the interim check shows even while the rest of the form is empty', () => {
+        const form = { ...BINARY, R: undefined, decisionRules: [], N: '100', m0: '20', m: '80' }
+        expect(problems(form)).toContain(interim)
+      })
+
+      test('the interim check waits while N is not greater than the burn-in, so only the burn-in message shows', () => {
+        const found = problems({ ...BINARY, N: '40', m0: '60', m: '12' })
+        expect(found).toContain(burnIn)
+        expect(found.filter((problem) => problem.startsWith('m:'))).toEqual([])
+      })
+
+      test('the interim check shows once N is greater than the burn-in', () => {
+        // 60 - 12 = 48, and 50 is not less than 48
+        const found = problems({ ...BINARY, N: '60', m0: '12', m: '50' })
+        expect(found).toContain(interim)
+        expect(found).not.toContain(burnIn)
+      })
+
+      test('the decision rule checks show even while R and the sample sizes are empty', () => {
+        const empty = { ...BINARY, R: undefined, N: undefined, m0: undefined, m: undefined }
+        expect(problems({ ...empty, decisionRules: [{ ...RULE, margin: '0' }] })).toContain(margin)
+        expect(
+          problems({ ...empty, decisionRules: [RULE, { ...FUTILITY, threshold: '0.97' }] })
+        ).toContain(overlap)
+      })
+
+      test('the decision rule checks show even when the sample sizes are inconsistent', () => {
+        const form = { ...BINARY, N: '10', m0: '20', decisionRules: [{ ...RULE, margin: '0' }] }
+        expect(problems(form)).toContain(margin)
+      })
+
+      test.each([
+        ['N is empty', { N: '' }, 'N:'],
+        ['N is text', { N: 'abc' }, 'N:'],
+        ['m0 is empty', { m0: '' }, 'm0:'],
+        ['m0 is text', { m0: 'abc' }, 'm0:'],
+        ['m is empty', { m: '' }, 'm:'],
+        ['m is text', { m: 'abc' }, 'm:']
+      ])('no sample size check shows while %s, only its own error', (_label, change, field) => {
+        const found = problems({ ...BINARY, N: '10', m0: '20', m: '5', ...change })
+        expect(found).not.toContain(burnIn)
+        expect(found).not.toContain(interim)
+        expect(found.filter((problem) => problem.startsWith(field))).toHaveLength(1)
+      })
+
+      test('the sample size checks wait while N, m0 or m is missing', () => {
+        const found = problems({ ...BINARY, N: undefined, m0: '20', m: '5' })
+        expect(found).not.toContain(burnIn)
+        expect(found).not.toContain(interim)
+        expect(found.some((problem) => problem.startsWith('N:'))).toBe(true)
+      })
+
+      test('the decision rule checks wait for the rule own fields', () => {
+        expect(problems({ ...BINARY, decisionRules: [{ ...RULE, margin: '' }] })).toEqual([
+          'decisionRules.0.margin: Superiority margin must be a number.'
+        ])
+        const decisionRules = [RULE, { ...FUTILITY, threshold: 'abc' }]
+        expect(problems({ ...BINARY, decisionRules })).not.toContain(overlap)
+      })
+
+      test('no check between fields shows while the outcome type is missing', () => {
+        const form = {
+          ...BINARY,
+          outcomeType: undefined,
+          N: '10',
+          m0: '20',
+          m: '50',
+          decisionRules: [
+            { ...RULE, margin: '0' },
+            { ...FUTILITY, margin: '0', threshold: '0.97' }
+          ]
+        }
+        expect(problems(form)).toEqual(['outcomeType: Please select an outcome type.'])
+      })
+    })
   })
 })
 
