@@ -109,9 +109,9 @@ export function RunSummaryChart(): ReactElement | null {
         </div>
         <CardDescription>
           The following graph summarizes the probabilities of each trial result by treatment effect
-          scenario. The first column represents the null effect scenario, which assumes no
-          difference between the treatment arm and control arm. The second column represents the
-          target effect scenario, using the assumed treatment effect.
+          scenario. The first bar represents the null effect scenario, which assumes no difference
+          between the treatment arm and control arm. The second bar represents the target effect
+          scenario, using the assumed treatment effect.
         </CardDescription>
       </CardHeader>
 
