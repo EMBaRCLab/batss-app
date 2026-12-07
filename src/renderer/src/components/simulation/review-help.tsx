@@ -24,7 +24,7 @@ export function ReviewHelp(): ReactElement {
         </li>
         <li>
           When the simulations are complete, the completed run is added to this design&apos;s
-          history and the Results pane opens.
+          history and the Results page opens.
         </li>
       </ol>
 
