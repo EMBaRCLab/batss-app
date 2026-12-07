@@ -84,7 +84,7 @@ export function RunSummaryChart(): ReactElement | null {
 
                 <DropdownMenuItem onClick={download}>
                   <ImageDown className="h-4 w-4" />
-                  Export Chart
+                  Export chart
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               {/* The lines are targets for the Experimental Superior bar,
@@ -93,13 +93,13 @@ export function RunSummaryChart(): ReactElement | null {
                 <>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuLabel>Chart Options</DropdownMenuLabel>
+                    <DropdownMenuLabel>Chart options</DropdownMenuLabel>
                     <DropdownMenuCheckboxItem
                       checked={showTargetLines}
                       onCheckedChange={(checked) => setShowTargetLines(checked === true)}
                     >
                       <Minus />
-                      Reference Line
+                      Reference line
                     </DropdownMenuCheckboxItem>
                   </DropdownMenuGroup>
                 </>
@@ -109,9 +109,9 @@ export function RunSummaryChart(): ReactElement | null {
         </div>
         <CardDescription>
           The following graph summarizes the probabilities of each trial result by treatment effect
-          scenario. The first column represents the null effect scenario, which assumes no
-          difference between the treatment arm and control arm. The second column represents the
-          target effect scenario, using the assumed treatment effect.
+          scenario. The first bar represents the null effect scenario, which assumes no difference
+          between the treatment arm and control arm. The second bar represents the target effect
+          scenario, using the assumed treatment effect.
         </CardDescription>
       </CardHeader>
 

@@ -10,16 +10,16 @@ export function updateButtonLabel(
 ): string {
   switch (status) {
     case 'checking':
-      return 'Checking for Updates…'
+      return 'Checking for updates…'
     case 'available':
-      return 'Download Update'
+      return 'Download update'
     case 'downloading':
-      return `Downloading Update… ${Math.round(progress ?? 0)}%`
+      return `Downloading update… ${Math.round(progress ?? 0)}%`
     case 'downloaded':
-      return manual ? 'Open Update in Finder' : 'Restart & Install Update'
+      return manual ? 'Open update in Finder' : 'Restart & install update'
     case 'error':
-      return 'Try Again'
+      return 'Try again'
     default:
-      return 'Check for Updates'
+      return 'Check for updates'
   }
 }

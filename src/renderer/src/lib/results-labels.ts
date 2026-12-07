@@ -2,8 +2,8 @@ import type { SimulationOutcome, SimulationScenario } from '@shared/simulation-t
 
 /** How each scenario is named on the results page, the same in every table and chart. */
 export const SCENARIO_LABELS = {
-  'Null Effect': 'Null Effect Scenario',
-  'Target Effect': 'Target Effect Scenario'
+  'Null Effect': 'Null effect scenario',
+  'Target Effect': 'Target effect scenario'
 } as const satisfies Record<SimulationScenario, string>
 
 /** How each trial result is named wherever it's shown; R's own names stay the data keys. */

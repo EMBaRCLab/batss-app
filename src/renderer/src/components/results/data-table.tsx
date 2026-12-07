@@ -113,7 +113,7 @@ export function DataTable<TData extends DataTableRow>({
 
   // While nothing is checked, a row click drills straight into that
   // result. Once the user has started checking rows to compare (the
-  // "View Results" multi-select flow in the toolbar), a plain row
+  // "View results" multi-select flow in the toolbar), a plain row
   // click toggles that row's checkbox instead of discarding the
   // in-progress selection by navigating away.
   function selectRow(row: Row<DataTableFeatures, TData>): void {

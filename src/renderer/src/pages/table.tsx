@@ -16,10 +16,10 @@ export default function Table(): ReactElement {
   return (
     <div className="h-full overflow-y-auto p-6">
       <DataTable
-        title="All Runs"
+        title="All runs"
         description="The following table allows you to view all of your trial simulations to date. The
         filtering tools will enable you to find specific runs of interest. Click a row to open that run,
-        or check any number of rows and click View Results to compare them"
+        or check any number of rows and click “View results” to compare them"
         columns={columns}
         data={data}
         hiddenColumns={inapplicableColumnIds(data)}

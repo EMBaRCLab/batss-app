@@ -4,12 +4,12 @@ import { type ReactElement } from 'react'
 import { HelpPanel, HelpSection } from './help-panel'
 
 // Shown beside the Review step in place of field help, so the user knows
-// what Run Trial Simulations will do before they click it.
+// what Run trial simulations will do before they click it.
 export function ReviewHelp(): ReactElement {
   return (
     <HelpPanel>
       <p className="leading-relaxed">
-        When you click <span className="font-medium text-foreground">Run Trial Simulations</span>:
+        When you click <span className="font-medium text-foreground">Run trial simulations</span>:
       </p>
 
       <ol className="list-decimal space-y-3 pl-5 leading-relaxed">
@@ -24,7 +24,7 @@ export function ReviewHelp(): ReactElement {
         </li>
         <li>
           When the simulations are complete, the completed run is added to this design&apos;s
-          history and the Results pane opens.
+          history and the Results page opens.
         </li>
       </ol>
 

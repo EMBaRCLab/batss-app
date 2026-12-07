@@ -15,7 +15,7 @@ export function DesignParams({
 
   return (
     <div className="space-y-6">
-      <ParameterSection title="Outcome & Treatment Effect">
+      <ParameterSection title="Outcome & treatment effect">
         {fieldsFor(input.outcomeType, 'outcome').map((field) => (
           <Parameter key={field.key} label={field.label} value={field.value(input)} />
         ))}
@@ -23,7 +23,7 @@ export function DesignParams({
 
       <Separator className="h-px" />
 
-      <ParameterSection title="Simulation Design">
+      <ParameterSection title="Simulation design">
         {fieldsFor(input.outcomeType, 'sampleSize').map((field) => (
           <Parameter key={field.key} label={field.label} value={field.value(input)} />
         ))}
@@ -31,7 +31,7 @@ export function DesignParams({
 
       <Separator className="h-px" />
 
-      <ParameterSection title="Decision & Simulation">
+      <ParameterSection title="Decision & simulation">
         {decisionRuleSummaries(input).map((rule) => (
           <Parameter key={rule.type} label={rule.title} value={rule.formula} />
         ))}

@@ -32,7 +32,7 @@ export function OutputLocationSetting(): ReactElement {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Output Location</CardTitle>
+        <CardTitle>Output location</CardTitle>
 
         <CardDescription>
           Choose the folder where simulation results and exported files are saved.
@@ -97,7 +97,7 @@ export function SimulationTimeoutSetting(): ReactElement {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Simulation Timeout</CardTitle>
+        <CardTitle>Simulation timeout</CardTitle>
 
         <CardDescription>
           A run is automatically cancelled if it hasn&apos;t finished within this many minutes.

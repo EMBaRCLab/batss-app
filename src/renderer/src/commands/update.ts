@@ -6,7 +6,7 @@ import type { AppCommand } from '@/types/command'
 export const updateCommands: AppCommand[] = [
   {
     id: 'check-for-updates',
-    label: 'Check for Updates',
+    label: 'Check for updates',
     group: 'Application',
     icon: RefreshCw,
     showInPalette: true,

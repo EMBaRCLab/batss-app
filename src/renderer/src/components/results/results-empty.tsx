@@ -20,7 +20,7 @@ export function ResultsEmpty(): ReactElement {
     <div className="flex h-full items-center justify-center p-6">
       <Empty>
         <EmptyHeader>
-          <EmptyTitle>No Results Yet</EmptyTitle>
+          <EmptyTitle>No results yet</EmptyTitle>
           <EmptyDescription>
             Run a BATSS simulation for this design, or load a saved design to view its results.
           </EmptyDescription>
@@ -29,10 +29,10 @@ export function ResultsEmpty(): ReactElement {
         <EmptyContent className="flex-row gap-2 justify-center">
           <Button onClick={() => navigate('simulation')}>
             <Play className="mr-2 h-4 w-4" />
-            Run Simulation
+            Set design parameters
           </Button>
           <Button variant="outline" onClick={() => void loadDesign()}>
-            Load Design
+            Load design
           </Button>
         </EmptyContent>
       </Empty>

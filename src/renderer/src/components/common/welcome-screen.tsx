@@ -85,7 +85,7 @@ export function WelcomeScreen(): ReactElement {
               onClick={() => void handleNew()}
             >
               <FilePlus2 className="h-6 w-6" />
-              New Study Design
+              New study design
             </Button>
 
             <Button
@@ -95,7 +95,7 @@ export function WelcomeScreen(): ReactElement {
               disabled={isLoading}
             >
               <FolderOpen className="h-6 w-6" />
-              {isLoading ? 'Loading…' : 'Load Existing Design'}
+              {isLoading ? 'Loading…' : 'Load existing design'}
             </Button>
           </div>
 

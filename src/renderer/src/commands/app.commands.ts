@@ -7,7 +7,7 @@ import type { AppCommand } from '@/types/command'
 export const appCommands: AppCommand[] = [
   {
     id: 'open-command-palette',
-    label: 'Search Commands',
+    label: 'Search commands',
     group: 'Application',
     icon: Search,
     shortcut: {

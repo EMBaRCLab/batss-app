@@ -226,7 +226,7 @@ export function SimulationForm({
       case 'run':
         return (
           <Button key="primary" type="button" onClick={handlePrimaryAction}>
-            <Play className="mr-2 h-5 w-5 transition-transform" /> Run Trial Simulations
+            <Play className="mr-2 h-5 w-5 transition-transform" /> Run trial simulations
           </Button>
         )
       case 'next':

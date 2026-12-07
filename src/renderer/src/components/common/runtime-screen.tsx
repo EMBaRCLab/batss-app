@@ -91,7 +91,7 @@ export function RuntimeScreen(): ReactElement {
               BATSS Studio uses BATSS, a software package that provides Bayesian adaptive trial
               simulation functionality. This package is based in the statistical computing language
               R. When you open BATSS Studio, your machine will check that all required packages are
-              installed.
+              installed and install any that are missing.
             </p>
           )}
 

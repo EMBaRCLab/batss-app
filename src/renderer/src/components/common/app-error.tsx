@@ -50,7 +50,7 @@ export function AppError({ error, resetErrorBoundary }: FallbackProps): ReactEle
           <div className="flex gap-2">
             <Button onClick={() => window.app.reload()}>
               <RefreshCw className="mr-2 size-4" />
-              Reload Application
+              Reload application
             </Button>
 
             <Button variant="outline" onClick={copy}>
@@ -59,7 +59,7 @@ export function AppError({ error, resetErrorBoundary }: FallbackProps): ReactEle
             </Button>
 
             <Button variant="ghost" onClick={resetErrorBoundary}>
-              Retry Render
+              Retry render
             </Button>
           </div>
         </CardContent>

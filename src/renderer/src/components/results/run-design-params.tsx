@@ -15,7 +15,7 @@ export function RunDesignParameters(): ReactElement | null {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Simulation Design Parameters</CardTitle>
+        <CardTitle>Simulation design parameters</CardTitle>
       </CardHeader>
 
       <CardContent>

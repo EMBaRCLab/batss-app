@@ -302,7 +302,7 @@ function resultsSections(
       keepNext: true
     }),
     table(
-      ['Trial outcome', ...SIMULATION_SCENARIOS.map((scenario) => SCENARIO_LABELS[scenario])],
+      ['Trial result', ...SIMULATION_SCENARIOS.map((scenario) => SCENARIO_LABELS[scenario])],
       outcomeRows,
       1,
       { keepWithNext: chart.length > 0 }

@@ -25,7 +25,7 @@ export function SummaryTable({ rows }: { rows: SimulationSummaryRow[] }): ReactE
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Trial Outcome</TableHead>
+          <TableHead>Trial result</TableHead>
           {SIMULATION_SCENARIOS.map((scenario) => (
             <TableHead key={scenario}>{SCENARIO_LABELS[scenario]}</TableHead>
           ))}
