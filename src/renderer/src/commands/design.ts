@@ -8,7 +8,7 @@ import type { AppCommand } from '@/types/command'
 export const designCommands: AppCommand[] = [
   {
     id: 'new-design',
-    label: 'New Design',
+    label: 'New design',
     group: 'Design',
     icon: FilePlus2,
     shortcut: {
@@ -21,7 +21,7 @@ export const designCommands: AppCommand[] = [
   },
   {
     id: 'open-design',
-    label: 'Open Design',
+    label: 'Open design',
     group: 'Design',
     icon: FolderOpen,
     shortcut: {
@@ -34,7 +34,7 @@ export const designCommands: AppCommand[] = [
   },
   {
     id: 'save-design',
-    label: 'Save Design',
+    label: 'Save design',
     group: 'Design',
     icon: Save,
     shortcut: {
@@ -48,7 +48,7 @@ export const designCommands: AppCommand[] = [
   },
   {
     id: 'save-design-as',
-    label: 'Save Design As…',
+    label: 'Save design as…',
     group: 'Design',
     icon: SavePen,
     shortcut: { binding: MENU_SHORTCUTS['save-design-as'] },
@@ -60,7 +60,7 @@ export const designCommands: AppCommand[] = [
   },
   {
     id: 'show-design-in-folder',
-    label: 'Show Design in Folder',
+    label: 'Show design in folder',
     group: 'Design',
     icon: FolderSearch,
     showInPalette: true,

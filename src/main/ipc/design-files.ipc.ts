@@ -69,7 +69,7 @@ function sanitizeFileName(name: string): string {
     .trim()
     .replace(/^\.+|\.+$/g, '')
 
-  return cleaned.length > 0 ? cleaned : 'Untitled Design'
+  return cleaned.length > 0 ? cleaned : 'Untitled design'
 }
 
 // Paths the user picked in an Open or Save dialog this session. Save only
@@ -167,14 +167,14 @@ async function saveViaDialog(
   data: StudyDesign,
   text: string
 ): Promise<SaveResultResponse> {
-  const designName = data.name || 'Untitled Design'
+  const designName = data.name || 'Untitled design'
   const fileName = `${sanitizeFileName(designName)}.${DESIGN_FILE_EXTENSION}`
 
   const defaultPath = path.join(settingsService.get(OUTPUT_PATH_KEY, getWorkspacePath()), fileName)
 
   const { canceled, filePath } = await showSaveDialog(owner, {
     defaultPath,
-    filters: [{ name: 'BATSS Studio Study Design', extensions: [DESIGN_FILE_EXTENSION] }]
+    filters: [{ name: 'BATSS Studio study design', extensions: [DESIGN_FILE_EXTENSION] }]
   })
 
   if (canceled || !filePath) return { saved: false }
@@ -208,7 +208,7 @@ export function registerDesignFilesIPC(): void {
 
     const result = await showMessageBox(ownerOf(event), {
       type: 'warning',
-      title: 'Unsaved Design',
+      title: 'Unsaved design',
       message: 'Your design has unsaved changes.',
       detail: 'Do you want to save before continuing?',
       buttons: ['Save', 'Discard', 'Cancel'],
@@ -234,13 +234,13 @@ export function registerDesignFilesIPC(): void {
 
     const result = await showMessageBox(ownerOf(event), {
       type: 'warning',
-      title: kind === 'batch' ? 'Batch Running' : 'Simulation Running',
+      title: kind === 'batch' ? 'Batch running' : 'Simulation running',
       message: `A ${kind} is still running.`,
       detail:
         kind === 'batch'
           ? 'Stop it to continue? Rows that have already finished stay in the current design.'
           : 'Stop it to continue? The run will be discarded.',
-      buttons: [kind === 'batch' ? 'Stop Batch' : 'Stop Simulation', 'Keep Running'],
+      buttons: [kind === 'batch' ? 'Stop batch' : 'Stop simulation', 'Keep running'],
       defaultId: 1,
       cancelId: 1
     })
@@ -295,7 +295,7 @@ export function registerDesignFilesIPC(): void {
       defaultPath: settingsService.get(OUTPUT_PATH_KEY, getWorkspacePath()),
       filters: [
         {
-          name: 'BATSS Studio Study Design',
+          name: 'BATSS Studio study design',
           extensions: [DESIGN_FILE_EXTENSION]
         }
       ],
@@ -352,7 +352,7 @@ async function openDesignFile(
     if ((await fs.stat(filePath)).size > MAX_DESIGN_FILE_BYTES) {
       await showMessageBox(owner, {
         type: 'error',
-        title: 'Invalid Design File',
+        title: 'Invalid design file',
         message: 'This file could not be opened.',
         detail: 'It is far larger than any BATSS Studio design file.'
       })
@@ -362,7 +362,7 @@ async function openDesignFile(
   } catch {
     await showMessageBox(owner, {
       type: 'error',
-      title: 'Invalid Design File',
+      title: 'Invalid design file',
       message: 'This file could not be opened.',
       detail: 'The file could not be read. Check that it still exists and that you can open it.'
     })
@@ -377,7 +377,7 @@ async function openDesignFile(
   } catch {
     await showMessageBox(owner, {
       type: 'error',
-      title: 'Invalid Design File',
+      title: 'Invalid design file',
       message: 'This file could not be opened.',
       detail: 'The file is not valid JSON.'
     })
@@ -390,7 +390,7 @@ async function openDesignFile(
   if (!validation.success) {
     await showMessageBox(owner, {
       type: 'error',
-      title: 'Invalid Design File',
+      title: 'Invalid design file',
       message: "This file doesn't match the expected BATSS Studio design format.",
       detail: validation.issues.slice(0, 5).join('\n')
     })

@@ -81,7 +81,7 @@ export function UpdateBanner(): ReactElement | null {
         }
         action={
           <Button size="sm" onClick={() => install()}>
-            {manual ? 'Open in Finder' : 'Restart & Install'}
+            {manual ? 'Open in Finder' : 'Restart & install'}
           </Button>
         }
         dismissible

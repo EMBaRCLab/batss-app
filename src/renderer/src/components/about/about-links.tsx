@@ -20,7 +20,7 @@ export function AboutLinks(): ReactElement {
           render={<a href={REPO_URL} target="_blank" rel="noreferrer" />}
         >
           <FolderGit2 />
-          Source Code
+          Source code
         </Button>
 
         <Button
@@ -30,7 +30,7 @@ export function AboutLinks(): ReactElement {
           render={<a href={`${REPO_URL}/issues/new`} target="_blank" rel="noreferrer" />}
         >
           <Bug />
-          Report an Issue
+          Report an issue
         </Button>
 
         <Button

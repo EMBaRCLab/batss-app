@@ -30,15 +30,15 @@ type LabelledField = keyof typeof FIELD_LABELS
 // Shorter names for the results table's column headers, so it fits
 // narrower windows (each header's tooltip shows the full name)
 export const SHORT_FIELD_LABELS = {
-  outcomeType: 'Outcome Type',
-  probability: 'Control Probability',
-  treatmentEffectType: 'Effect Type',
-  treatmentEffect: 'Effect Value',
-  meanOutcome: 'Control Mean',
-  sd: 'Standard Deviation',
-  meanDiff: 'Mean Difference',
+  outcomeType: FIELD_LABELS.outcomeType,
+  probability: 'Control probability',
+  treatmentEffectType: 'Effect type',
+  treatmentEffect: 'Effect value',
+  meanOutcome: 'Control mean',
+  sd: 'Standard deviation',
+  meanDiff: 'Mean difference',
   m0: 'Burn-in',
-  m: 'Patients Between',
-  N: 'Max Sample Size',
-  R: 'Simulated Trials'
+  m: 'Patients between',
+  N: 'Max sample size',
+  R: 'Simulated trials'
 } as const satisfies Partial<Record<LabelledField, string>>

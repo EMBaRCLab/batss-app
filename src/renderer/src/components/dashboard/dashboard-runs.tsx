@@ -38,7 +38,7 @@ export function DashboardRecentRuns({
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Recent Runs</CardTitle>
+          <CardTitle>Recent runs</CardTitle>
           <CardDescription>Latest results for this design.</CardDescription>
         </div>
         <Button variant="ghost" size="sm" onClick={() => viewAllResults()}>

@@ -65,7 +65,7 @@ export function outcomeChartSvg(
     )
   }
   parts.push(
-    `<text transform="translate(18 ${px(PLOT.top + plotHeight / 2)}) rotate(-90)" text-anchor="middle" font-size="12" fill="${MUTED}" ${FONT}>Proportion of Simulated Trials</text>`
+    `<text transform="translate(18 ${px(PLOT.top + plotHeight / 2)}) rotate(-90)" text-anchor="middle" font-size="12" fill="${MUTED}" ${FONT}>Proportion of simulated trials</text>`
   )
 
   // One stacked bar per scenario
@@ -90,8 +90,8 @@ export function outcomeChartSvg(
   // The targets for the superior bar, only when trials could stop for it
   if (targetLines && hasSuperiorOutcome(chart)) {
     const lines = [
-      { at: TYPE_I_ERROR_TARGET, colour: TYPE_I_ERROR_COLOUR, label: 'Type I Error Target' },
-      { at: POWER_TARGET, colour: TEXT, label: 'Power Target' }
+      { at: TYPE_I_ERROR_TARGET, colour: TYPE_I_ERROR_COLOUR, label: 'Type I error target' },
+      { at: POWER_TARGET, colour: TEXT, label: 'Power target' }
     ]
     for (const { at, colour, label } of lines) {
       parts.push(

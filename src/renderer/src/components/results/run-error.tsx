@@ -12,7 +12,7 @@ export function RunError(): ReactElement | null {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Simulation Error</CardTitle>
+          <CardTitle>Simulation error</CardTitle>
         </CardHeader>
         <CardContent>{result.message}</CardContent>
       </Card>
@@ -23,7 +23,7 @@ export function RunError(): ReactElement | null {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Simulation Cancelled</CardTitle>
+          <CardTitle>Simulation cancelled</CardTitle>
         </CardHeader>
         <CardContent className="text-muted-foreground">{result.message}</CardContent>
       </Card>

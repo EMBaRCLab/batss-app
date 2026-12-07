@@ -7,17 +7,17 @@ export const navigationItems = [
     view: 'dashboard'
   },
   {
-    title: 'Set Design Parameters',
+    title: 'Set design parameters',
     icon: Play,
     view: 'simulation'
   },
   {
-    title: 'Batch Processing',
+    title: 'Batch processing',
     icon: FileUp,
     view: 'batch'
   },
   {
-    title: 'All Runs',
+    title: 'All runs',
     icon: Table,
     view: 'table'
   },

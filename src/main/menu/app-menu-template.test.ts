@@ -82,7 +82,7 @@ describe('appMenuTemplate', () => {
     }
     const template = appMenuTemplate(options({ state }))
     expect(item(menu(template, 'File'), 'Save').enabled).toBe(false)
-    expect(item(menu(template, 'File'), 'New Design').enabled).toBe(true)
+    expect(item(menu(template, 'File'), 'New design').enabled).toBe(true)
     expect(item(menu(template, 'View'), 'Dashboard').enabled).toBe(false)
     expect(item(menu(template, 'BATSS Studio'), 'Settings…').enabled).toBe(false)
     expect(item(menu(template, 'BATSS Studio'), 'About BATSS Studio').enabled).toBe(false)
@@ -91,7 +91,7 @@ describe('appMenuTemplate', () => {
   test('gives the commands their shortcuts', () => {
     const file = menu(appMenuTemplate(options()), 'File')
     expect(item(file, 'Save').accelerator).toBe('CmdOrCtrl+S')
-    expect(item(file, 'Save As…').accelerator).toBe('CmdOrCtrl+Shift+S')
+    expect(item(file, 'Save as…').accelerator).toBe('CmdOrCtrl+Shift+S')
   })
 
   test('sends a picked command to the window', () => {
@@ -107,26 +107,26 @@ describe('appMenuTemplate', () => {
     const recent = [{ id: 'r1', name: 'Phase II trial' }]
     const openRecent = item(
       menu(appMenuTemplate(options({ run, clearRecent, recent })), 'File'),
-      'Open Recent'
+      'Open recent'
     ).submenu as Item[]
 
     item(openRecent, 'Phase II trial').click?.({} as never, undefined, {} as never)
     expect(run).toHaveBeenCalledWith({ type: 'open-recent', id: 'r1' })
-    item(openRecent, 'Clear Recent').click?.({} as never, undefined, {} as never)
+    item(openRecent, 'Clear recent').click?.({} as never, undefined, {} as never)
     expect(clearRecent).toHaveBeenCalled()
   })
 
   test('says so when there are no recent designs', () => {
-    const openRecent = item(menu(appMenuTemplate(options()), 'File'), 'Open Recent')
+    const openRecent = item(menu(appMenuTemplate(options()), 'File'), 'Open recent')
       .submenu as Item[]
-    expect(item(openRecent, 'No Recent Designs').enabled).toBe(false)
-    expect(item(openRecent, 'Clear Recent').enabled).toBe(false)
+    expect(item(openRecent, 'No recent designs').enabled).toBe(false)
+    expect(item(openRecent, 'Clear recent').enabled).toBe(false)
   })
 
   test("opens the GitHub issues page from Help's Report a Problem", () => {
     const openUrl = vi.fn()
     const help = menu(appMenuTemplate(options({ openUrl })), 'help')
-    item(help, 'Report a Problem…').click?.({} as never, undefined, {} as never)
+    item(help, 'Report a problem…').click?.({} as never, undefined, {} as never)
     expect(openUrl).toHaveBeenCalledWith(ISSUES_URL)
   })
 })

@@ -30,7 +30,7 @@ export function DashboardStats(): ReactElement | null {
           <SquareStack />
         </ItemMedia>
         <ItemContent>
-          <ItemDescription>Total Runs</ItemDescription>
+          <ItemDescription>Total runs</ItemDescription>
           <ItemTitle>{design.results.length}</ItemTitle>
         </ItemContent>
       </Item>
@@ -40,7 +40,7 @@ export function DashboardStats(): ReactElement | null {
           {latestRun && <RunStatusIcon status={latestRun.result.status} />}
         </ItemMedia>
         <ItemContent>
-          <ItemDescription>Latest Status</ItemDescription>
+          <ItemDescription>Latest status</ItemDescription>
           <ItemTitle>{latestRun ? runStatusLabel(latestRun.result.status) : '—'}</ItemTitle>
         </ItemContent>
       </Item>
@@ -50,7 +50,7 @@ export function DashboardStats(): ReactElement | null {
           <Clock />
         </ItemMedia>
         <ItemContent>
-          <ItemDescription>Last Run</ItemDescription>
+          <ItemDescription>Last run</ItemDescription>
           <ItemTitle>{latestRun ? formatRunDate(latestRun.createdAt) : '—'}</ItemTitle>
         </ItemContent>
       </Item>

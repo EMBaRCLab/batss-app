@@ -24,6 +24,7 @@ import {
   hasSuperiorOutcome,
   OUTCOME_LABELS,
   POWER_TARGET,
+  SCENARIO_LABELS,
   TYPE_I_ERROR_TARGET
 } from '@/lib/results-labels'
 
@@ -66,7 +67,8 @@ export function ResultsBarChart({
   showRefLines: boolean
 }): ReactElement {
   const chartData = SIMULATION_SCENARIOS.map((scenario) => ({
-    scenario,
+    // Shown under each bar and in its tooltip, named as in the table
+    scenario: SCENARIO_LABELS[scenario],
     ...Object.fromEntries(
       STACK_ORDER.map((outcome) => [
         OUTCOME_KEYS[outcome],
@@ -103,7 +105,7 @@ export function ResultsBarChart({
           domain={[0, 1]}
           tickFormatter={(value) => `${value * 100}%`}
           label={{
-            value: 'Proportion of Simulated Trials',
+            value: 'Proportion of simulated trials',
             angle: -90,
             position: 'insideLeft',
             style: {
@@ -126,7 +128,7 @@ export function ResultsBarChart({
               strokeWidth={2}
               strokeDasharray="6 3"
               label={{
-                value: `Type I Error Target (${percent(TYPE_I_ERROR_TARGET)})`,
+                value: `Type I error target (${percent(TYPE_I_ERROR_TARGET)})`,
                 position: 'right',
                 fill: 'var(--destructive)',
                 fontSize: 12
@@ -140,7 +142,7 @@ export function ResultsBarChart({
               strokeWidth={2}
               strokeDasharray="6 3"
               label={{
-                value: `Power Target (${percent(POWER_TARGET)})`,
+                value: `Power target (${percent(POWER_TARGET)})`,
                 position: 'right',
                 fill: 'var(--foreground)',
                 fontSize: 12

@@ -84,7 +84,7 @@ export function RunSummaryChart(): ReactElement | null {
 
                 <DropdownMenuItem onClick={download}>
                   <ImageDown className="h-4 w-4" />
-                  Export Chart
+                  Export chart
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               {/* The lines are targets for the Experimental Superior bar,
@@ -93,13 +93,13 @@ export function RunSummaryChart(): ReactElement | null {
                 <>
                   <DropdownMenuSeparator />
                   <DropdownMenuGroup>
-                    <DropdownMenuLabel>Chart Options</DropdownMenuLabel>
+                    <DropdownMenuLabel>Chart options</DropdownMenuLabel>
                     <DropdownMenuCheckboxItem
                       checked={showTargetLines}
                       onCheckedChange={(checked) => setShowTargetLines(checked === true)}
                     >
                       <Minus />
-                      Reference Line
+                      Reference line
                     </DropdownMenuCheckboxItem>
                   </DropdownMenuGroup>
                 </>

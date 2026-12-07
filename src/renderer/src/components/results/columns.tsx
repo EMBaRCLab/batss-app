@@ -112,10 +112,10 @@ export const columns = columnHelper.columns([
   columnHelper.accessor('createdAt', {
     id: 'createdAt',
     meta: {
-      label: 'Created At'
+      label: 'Created at'
     },
     header: ({ column }) => {
-      return <DataTableColumnHeader column={column} title="Created At" />
+      return <DataTableColumnHeader column={column} title="Created at" />
     },
     cell: ({ getValue }) => formatRunDate(getValue())
   }),

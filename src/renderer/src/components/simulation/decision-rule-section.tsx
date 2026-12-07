@@ -32,7 +32,7 @@ export function DecisionRuleSection({ form }: { form: SimulationFormStore }): Re
     // The step body scrolls (see form.tsx), so this is plain stacked
     // content: nothing here has a height to fill or scroll within
     <div className="space-y-4">
-      <div className="space-y-1">
+      <div className="space-y-2">
         <h3 className="font-semibold">Decision rules</h3>
         <p className="text-sm text-muted-foreground">
           Bayesian adaptive trials calculate the distribution of the treatment effect at each

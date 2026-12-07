@@ -48,7 +48,7 @@ export default function Dashboard(): ReactElement | null {
             <EmptyContent>
               <Button onClick={() => navigate('simulation')}>
                 <Play className="mr-2 h-4 w-4" />
-                Set Design Parameters
+                Set design parameters
               </Button>
             </EmptyContent>
           </Empty>
@@ -62,11 +62,11 @@ export default function Dashboard(): ReactElement | null {
             <div className="flex gap-2">
               <Button onClick={() => navigate('simulation')}>
                 <Play className="mr-2 h-4 w-4" />
-                Run Another Simulation
+                Run another simulation
               </Button>
               <Button variant="outline" onClick={() => viewAllResults()}>
                 <TableIcon className="mr-2 h-4 w-4" />
-                View All Results
+                View all results
               </Button>
             </div>
           </>

@@ -1,3 +1,4 @@
+import { SHORT_FIELD_LABELS } from '@shared/field-labels'
 import { useDebouncedCallback } from '@tanstack/react-pacer/debouncer'
 import { type ReactTable } from '@tanstack/react-table'
 import { FileChartColumn, Search, Trash2, X } from 'lucide-react'
@@ -69,7 +70,7 @@ export function DataTableToolbar<TData extends DataTableRow>({
         {table.getColumn('outcomeType') && (
           <DataTableFacetedFilter
             column={table.getColumn('outcomeType')}
-            title="Outcome Type"
+            title={SHORT_FIELD_LABELS.outcomeType}
             options={outcomeTypes}
           />
         )}
@@ -101,7 +102,7 @@ export function DataTableToolbar<TData extends DataTableRow>({
           onClick={() => viewResults()}
         >
           <FileChartColumn />
-          View Results
+          View results
         </Button>
         <DataTableViewOptions table={table} />
       </div>

@@ -43,18 +43,18 @@ export function HeaderOverflowMenu({
         {/* New, Open, Recent and Save are header buttons from lg up; only listed here below that */}
         <DropdownMenuItem onClick={onNew} className="lg:hidden">
           <FilePlus2 />
-          New Design
+          New design
         </DropdownMenuItem>
 
         <DropdownMenuItem onClick={onLoad} className="lg:hidden">
           <FolderOpen />
-          Open Design
+          Open design
         </DropdownMenuItem>
 
         <DropdownMenuSub>
           <DropdownMenuSubTrigger className="lg:hidden">
             <FileClock />
-            Open Recent
+            Open recent
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <RecentDesignMenuItems />
@@ -68,7 +68,7 @@ export function HeaderOverflowMenu({
 
         <DropdownMenuItem disabled={!canShowInFolder} onClick={onShowInFolder}>
           <FolderSearch />
-          Show in Folder
+          Show in folder
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

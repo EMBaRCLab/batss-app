@@ -17,7 +17,7 @@ export function RunSampleSizeSummary(): ReactElement | null {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Simulated Sample Size Summary by Treatment Effect Scenario</CardTitle>
+        <CardTitle>Simulated sample size summary by treatment effect scenario</CardTitle>
         <CardDescription>
           The following tables summarize the simulated sample size distributions under both the null
           (no effect) and target (assumed effect) treatment effect scenarios. For each scenario, the

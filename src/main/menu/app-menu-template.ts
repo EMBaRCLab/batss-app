@@ -50,7 +50,7 @@ export function appMenuTemplate(options: AppMenuOptions): Item[] {
     enabled: state.hasDesign,
     click: () => run({ type: 'navigate', view: 'about' })
   }
-  const checkForUpdates = command('check-for-updates', 'Check for Updates…')
+  const checkForUpdates = command('check-for-updates', 'Check for updates…')
   const settings: Item = {
     label: mac ? 'Settings…' : 'Settings',
     accelerator: 'CmdOrCtrl+,',
@@ -59,7 +59,7 @@ export function appMenuTemplate(options: AppMenuOptions): Item[] {
   }
 
   const openRecent: Item = {
-    label: 'Open Recent',
+    label: 'Open recent',
     submenu: [
       ...(recent.length > 0
         ? recent.map((entry): Item => ({
@@ -67,9 +67,9 @@ export function appMenuTemplate(options: AppMenuOptions): Item[] {
             enabled: state.enabled['open-design'],
             click: () => run({ type: 'open-recent', id: entry.id })
           }))
-        : [{ label: 'No Recent Designs', enabled: false }]),
+        : [{ label: 'No recent designs', enabled: false }]),
       separator,
-      { label: 'Clear Recent', enabled: recent.length > 0, click: options.clearRecent }
+      { label: 'Clear recent', enabled: recent.length > 0, click: options.clearRecent }
     ]
   }
 
@@ -94,13 +94,13 @@ export function appMenuTemplate(options: AppMenuOptions): Item[] {
   const fileMenu: Item = {
     label: 'File',
     submenu: [
-      command('new-design', 'New Design', MENU_SHORTCUTS['new-design']),
+      command('new-design', 'New design', MENU_SHORTCUTS['new-design']),
       command('open-design', 'Open…', MENU_SHORTCUTS['open-design']),
       openRecent,
       separator,
       command('save-design', 'Save', MENU_SHORTCUTS['save-design']),
-      command('save-design-as', 'Save As…', MENU_SHORTCUTS['save-design-as']),
-      command('show-design-in-folder', mac ? 'Show in Finder' : 'Show in Folder'),
+      command('save-design-as', 'Save as…', MENU_SHORTCUTS['save-design-as']),
+      command('show-design-in-folder', mac ? 'Show in Finder' : 'Show in folder'),
       separator,
       ...(mac
         ? [{ role: 'close' } satisfies Item]
@@ -121,7 +121,7 @@ export function appMenuTemplate(options: AppMenuOptions): Item[] {
         click: () => run({ type: 'navigate', view: page.view })
       })),
       separator,
-      command('open-command-palette', 'Command Palette…', MENU_SHORTCUTS['open-command-palette']),
+      command('open-command-palette', 'Command palette…', MENU_SHORTCUTS['open-command-palette']),
       separator,
       { role: 'resetZoom' },
       { role: 'zoomIn' },
@@ -144,9 +144,9 @@ export function appMenuTemplate(options: AppMenuOptions): Item[] {
   const helpMenu: Item = {
     role: 'help',
     submenu: [
-      { label: 'Show Error Log', click: options.showErrorLog },
-      { label: 'Report a Problem…', click: () => options.openUrl(ISSUES_URL) },
-      { label: 'BATSS Documentation', click: () => options.openUrl(BATSS_DOCS_URL) },
+      { label: 'Show error log', click: options.showErrorLog },
+      { label: 'Report a problem…', click: () => options.openUrl(ISSUES_URL) },
+      { label: 'BATSS documentation', click: () => options.openUrl(BATSS_DOCS_URL) },
       // On macOS these are in the BATSS Studio menu
       ...(mac ? [] : [separator, checkForUpdates, about])
     ]

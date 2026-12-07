@@ -123,7 +123,7 @@ export function RunProgressPanel(): ReactElement | null {
   } else if (outcome === 'success' && lastResult?.durationMs != null) {
     detail = `Took ${formatRunDuration(lastResult.durationMs)}`
   } else if (outcome === 'error') {
-    detail = 'See the Simulation page for details.'
+    detail = 'See Set design parameters for details.'
   } else {
     detail = ''
   }

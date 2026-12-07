@@ -135,18 +135,18 @@ export const useDesign = create<DesignState>((set, get) => {
     startFrom: null,
     startFromCount: 0,
 
-    newDesign: async (input, name = 'Untitled Design') => {
+    newDesign: async (input, name = 'Untitled design') => {
       if (!(await confirmLeave())) return
       if (!(await confirmStopActiveRun())) return
 
       get().startNewDesign(input, name)
     },
 
-    startNewDesign: (input, name = 'Untitled Design') => {
+    startNewDesign: (input, name = 'Untitled design') => {
       const design: StudyDesign = {
         version: 2,
         id: makeId(),
-        name: name.trim() || 'Untitled Design',
+        name: name.trim() || 'Untitled design',
         createdAt: new Date().toISOString(),
         input,
         results: []

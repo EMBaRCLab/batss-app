@@ -129,7 +129,7 @@ function createWindow(): void {
   })
   mainWindow = new BrowserWindow({
     ...state.bounds,
-    // Below this the sidebar plus the wider pages (e.g. All Runs)
+    // Below this the sidebar plus the wider pages (e.g. All runs)
     // stop fitting comfortably
     minWidth: 960,
     minHeight: 600,
@@ -202,7 +202,7 @@ function createWindow(): void {
 
     const result = await dialog.showMessageBox(mainWindow!, {
       type: 'warning',
-      title: 'Unsaved Design',
+      title: 'Unsaved design',
       message: 'Your design has unsaved changes.',
       detail: 'Do you want to save before closing?',
       buttons: ['Save', 'Discard', 'Cancel'],

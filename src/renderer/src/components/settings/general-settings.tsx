@@ -40,7 +40,7 @@ export function ColorSchemeSetting(): ReactElement {
   return (
     <Item variant="muted">
       <ItemContent>
-        <ItemTitle>Color Scheme</ItemTitle>
+        <ItemTitle>Color scheme</ItemTitle>
         <ItemDescription>
           Choose whether BATSS Studio follows the system, light, or dark theme.
         </ItemDescription>
@@ -92,7 +92,7 @@ export function AppIconSetting(): ReactElement {
   return (
     <Item variant="muted">
       <ItemContent>
-        <ItemTitle>App Icon</ItemTitle>
+        <ItemTitle>App icon</ItemTitle>
         <ItemDescription>
           Follow the color scheme or choose a fixed icon for the sidebar and macOS Dock. The Dock
           icon updates while BATSS Studio is running.
@@ -202,7 +202,7 @@ export function UpdatesSetting(): ReactElement {
   return (
     <Item variant="muted">
       <ItemContent>
-        <ItemTitle>Software Updates</ItemTitle>
+        <ItemTitle>Software updates</ItemTitle>
         <ItemDescription>
           {appVersion ? `You're on version ${appVersion}.` : 'Check for a newer version.'}
         </ItemDescription>
@@ -251,7 +251,7 @@ export function ErrorLogSetting(): ReactElement {
   return (
     <Item variant="muted">
       <ItemContent>
-        <ItemTitle>Error Log</ItemTitle>
+        <ItemTitle>Error log</ItemTitle>
         <ItemDescription>
           Unexpected errors are recorded here under the reference shown in the app. Attach this file
           when reporting a problem. It stays on this computer.
@@ -263,7 +263,7 @@ export function ErrorLogSetting(): ReactElement {
       <ItemActions>
         <Button variant="outline" onClick={() => void showLog()}>
           <FolderSearch />
-          Show Error Log
+          Show error log
         </Button>
       </ItemActions>
     </Item>
