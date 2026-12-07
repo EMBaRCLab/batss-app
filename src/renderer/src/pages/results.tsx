@@ -22,28 +22,35 @@ export default function Results(): ReactElement {
   }
 
   return (
-    <div className="flex h-full min-h-0 min-w-0 overflow-hidden p-6">
-      {/* Run history for this design */}
-      <RunsHistory />
+    // Side by side when there's room (48rem, a container query: it follows
+    // the space left whether the sidebar is open or not, and the zoom), each
+    // scrolling on its own. Narrower, e.g. at 200% zoom, the run list goes
+    // above the details and this scrolls them as one page, so the details
+    // keep the full width.
+    <div className="@container h-full min-h-0 min-w-0 overflow-y-auto">
+      <div className="flex flex-col gap-4 p-6 @3xl:h-full @3xl:flex-row @3xl:gap-0">
+        {/* Run history for this design */}
+        <RunsHistory />
 
-      {/* Selected run detail. A div, not <main>: the app layout's <main>
-          already wraps every page */}
-      <div className="min-h-0 min-w-0 flex-1 overflow-y-auto p-6">
-        <section className="flex flex-col gap-6">
-          <Button className="self-start" variant="link" onClick={() => navigate('table')}>
-            <Table />
-            See and filter through all runs
-          </Button>
-          <RunDetailsHeader />
+        {/* Selected run detail. A div, not <main>: the app layout's <main>
+            already wraps every page */}
+        <div className="min-w-0 @3xl:min-h-0 @3xl:flex-1 @3xl:overflow-y-auto @3xl:p-6">
+          <section className="flex flex-col gap-6">
+            <Button className="self-start" variant="link" onClick={() => navigate('table')}>
+              <Table />
+              See and filter through all runs
+            </Button>
+            <RunDetailsHeader />
 
-          <RunDesignParameters />
+            <RunDesignParameters />
 
-          <RunError />
+            <RunError />
 
-          <RunOutcomeSummary />
-          <RunSummaryChart />
-          <RunSampleSizeSummary />
-        </section>
+            <RunOutcomeSummary />
+            <RunSummaryChart />
+            <RunSampleSizeSummary />
+          </section>
+        </div>
       </div>
     </div>
   )
