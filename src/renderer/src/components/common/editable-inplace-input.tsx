@@ -81,13 +81,18 @@ export function EditableInPlaceInput({
             )}
           >
             <span className="min-w-0 truncate">{name || emptyLabel}</span>
+            {/* What clicking does, for screen readers: the tooltip isn't read */}
+            <span className="sr-only">, {title}</span>
             {/* Always shown, so it's clear the name can be edited; darker
                 when pointed at or focused */}
             <Pencil className="h-3 w-3 shrink-0 text-muted-foreground/60 transition-colors group-hover/rename:text-foreground group-focus-visible/rename:text-foreground" />
           </button>
         }
       />
-      <TooltipContent>
+      {/* One line under another, not the tooltip's usual row */}
+      <TooltipContent className="flex-col items-start gap-0.5">
+        {/* The whole name, as a long one is cut short above */}
+        {name && <div className="font-medium break-words">{name}</div>}
         <div>{title}</div>
         {hint && <div className="max-w-80 text-xs break-all opacity-80">{hint}</div>}
       </TooltipContent>
