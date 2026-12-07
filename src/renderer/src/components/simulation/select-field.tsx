@@ -1,4 +1,4 @@
-import type { FieldElementProps } from '@formisch/react'
+import type { FieldElement, FieldElementProps } from '@formisch/react'
 import { type ReactElement, useId } from 'react'
 
 import { FieldDescription, FieldLabel } from '@/components/ui/field'
@@ -20,7 +20,7 @@ export type SelectOption<T extends string> = { value: T; label: string; enabled:
 type SelectFieldState<T extends string> = {
   input: T | undefined
   onChange: (value: T) => void
-  props: Pick<FieldElementProps, 'onFocus' | 'onBlur'>
+  props: Pick<FieldElementProps, 'onFocus' | 'onBlur' | 'ref'>
   errors: [string, ...string[]] | null
   isTouched: boolean
 }
@@ -73,6 +73,9 @@ export function SelectField<T extends string>({
           // error shows once used (see step-errors.ts)
           onFocus={field.props.onFocus}
           onBlur={field.props.onBlur}
+          // Registers the trigger so a blocked Next can focus this choice.
+          // formisch types it for inputs only, but only ever focuses it
+          ref={(element) => field.props.ref(element as FieldElement | null)}
         >
           <SelectValue placeholder={placeholder}>{selected?.label}</SelectValue>
         </SelectTrigger>

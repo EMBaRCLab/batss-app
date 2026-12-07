@@ -135,8 +135,18 @@ const designVariants = v.variant(
   'Please select an outcome type.'
 )
 
-const ruleAt = (data: DesignOutput, index: number): RuleOutput | undefined =>
-  data.decisionRules[index]
+const ruleAt = (
+  data: { decisionRules: readonly RuleOutput[] },
+  index: number
+): RuleOutput | undefined => data.decisionRules[index]
+
+// Each check between fields runs once the fields it reads are valid
+// (partialCheck), not only once the whole form is: otherwise a sample size
+// problem wouldn't show until the last step was filled in. Every check
+// also waits for the outcome type, as until one is chosen the values
+// haven't been read as numbers yet.
+const SAMPLE_SIZE_PATHS = [['outcomeType'], ['N'], ['m0'], ['m']] as const
+const RULE_PATHS = [['outcomeType'], ['decisionRules']] as const
 
 // A design has at most two rules, so each check shown under a rule's own
 // field is added for both places the rule can be
@@ -144,9 +154,11 @@ const ruleAt = (data: DesignOutput, index: number): RuleOutput | undefined =>
 // Under the margin of the rule it's about
 // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 const marginCheckAt = (index: 0 | 1) =>
-  v.forward(
-    v.check(
-      (data: DesignOutput) => {
+  // Typed here, as outside the pipe the input can't be inferred
+  v.forward<DesignOutput, v.BaseIssue<unknown>, readonly ['decisionRules', number, 'margin']>(
+    v.partialCheck(
+      RULE_PATHS,
+      (data) => {
         const rule = ruleAt(data, index)
         return data.outcomeType !== 'binary' || !rule || oddsRatioMargin.holds(rule)
       },
@@ -158,9 +170,10 @@ const marginCheckAt = (index: 0 | 1) =>
 // Under the futility rule's cutoff
 // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
 const cutoffCheckAt = (index: 0 | 1) =>
-  v.forward(
-    v.check(
-      (data: DesignOutput) =>
+  v.forward<DesignOutput, v.BaseIssue<unknown>, readonly ['decisionRules', number, 'threshold']>(
+    v.partialCheck(
+      RULE_PATHS,
+      (data) =>
         ruleAt(data, index)?.type !== 'futility' || cutoffsDoNotOverlap.holds(data.decisionRules),
       cutoffsDoNotOverlap.message
     ),
@@ -173,12 +186,22 @@ export const designSchema = v.pipe(
    * Cross-field validation, each shown under one field
    */
   v.forward(
-    v.check((data) => burnInBelowMaximum.holds(data), burnInBelowMaximum.message),
+    v.partialCheck(
+      SAMPLE_SIZE_PATHS,
+      (data) => burnInBelowMaximum.holds(data),
+      burnInBelowMaximum.message
+    ),
     ['N']
   ),
 
   v.forward(
-    v.check((data) => interimFitsAfterBurnIn.holds(data), interimFitsAfterBurnIn.message),
+    v.partialCheck(
+      SAMPLE_SIZE_PATHS,
+      // Only once the maximum is above the burn-in: until then that's the
+      // problem to fix, and this would ask for less than a negative number
+      (data) => !burnInBelowMaximum.holds(data) || interimFitsAfterBurnIn.holds(data),
+      interimFitsAfterBurnIn.message
+    ),
     ['m']
   ),
 

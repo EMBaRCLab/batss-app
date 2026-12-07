@@ -21,6 +21,9 @@ type StepperProps = {
   // Lets every step be clicked, not just ones already reached (e.g.
   // while a run is in progress and the form is read-only)
   allowAnyStep?: boolean
+  // The first step from the current one with errors, if any: the steps
+  // after it are shown locked until it's fixed
+  blockedStep?: number | null
   className?: string
 }
 
@@ -34,8 +37,11 @@ export function Stepper({
   reachedStep = currentStep,
   onStepClick,
   allowAnyStep = false,
+  blockedStep = null,
   className
 }: StepperProps): ReactElement {
+  const progress = { currentStep, reachedStep, allowAnyStep, blockedStep }
+
   return (
     // Sized by the form's own width (container queries), not the window's:
     // the help panel can leave the form far narrower than the screen
@@ -46,12 +52,17 @@ export function Stepper({
           panel both open) only the current step is labelled. */}
       <ol className="flex w-full items-start py-2">
         {steps.map((step, index) => {
-          const { completed, active, clickable } = stepState(index, {
-            currentStep,
-            reachedStep,
-            allowAnyStep
-          })
+          const { completed, active, clickable, hasErrors, locked } = stepState(index, progress)
           const last = index === steps.length - 1
+          // The step with errors is outlined in red, like an invalid field's
+          // label, and the locked steps after it look like ones not reached
+          // yet (neither has a check mark). Both say so in their name and
+          // tooltip too, not by colour alone.
+          const title = hasErrors
+            ? `${step.title}, has errors`
+            : locked && blockedStep !== null
+              ? `${step.title}, fix ${steps[blockedStep].title} first`
+              : step.title
 
           return (
             // Room below the circle for the current step's label when it's
@@ -59,13 +70,17 @@ export function Stepper({
             <li key={step.id} className="relative flex min-w-0 flex-1 justify-center pb-6 @lg:pb-0">
               {/* Connector to the next step, from just past this circle to
                   just before the next one (circles are 2rem, centred), so
-                  it stretches with the gap and never crosses a circle */}
+                  it stretches with the gap and never crosses a circle. Grey
+                  into a locked step, so the path visibly stops at the step
+                  with errors. */}
               {!last && (
                 <span
                   aria-hidden
                   className={cn(
                     'absolute top-4 right-[calc(-50%+1.5rem)] left-[calc(50%+1.5rem)] h-px',
-                    index < reachedStep ? 'bg-primary' : 'bg-border'
+                    index < reachedStep && !stepState(index + 1, progress).locked
+                      ? 'bg-primary'
+                      : 'bg-border'
                   )}
                 />
               )}
@@ -77,9 +92,11 @@ export function Stepper({
                 onClick={() => onStepClick?.(index)}
                 // The label isn't shown for every step at narrow widths, so
                 // the name is always the button's accessible name and tooltip
-                aria-label={step.title}
+                aria-label={title}
                 aria-current={active ? 'step' : undefined}
-                title={step.title}
+                // Not disabled: the click still goes through, to the error
+                aria-disabled={locked || undefined}
+                title={title}
                 // Unreachable steps are already shown muted, so not faded again
                 className="group h-auto max-w-full flex-col gap-0 px-1 py-0 whitespace-normal hover:bg-transparent disabled:opacity-100"
               >
@@ -95,8 +112,15 @@ export function Stepper({
                     clickable &&
                       !active &&
                       !completed &&
+                      !locked &&
                       'group-hover:border-primary group-hover:bg-primary/5',
-                    clickable && !active && CLICKABLE_HOVER
+                    clickable && !active && !locked && CLICKABLE_HOVER,
+                    // Last, so it wins over the hover colours above. On the
+                    // card's colour, with no hover tint, as the red only just
+                    // reaches 4.5:1 contrast there (like an invalid field's label)
+                    hasErrors &&
+                      !active &&
+                      'border-destructive bg-card text-destructive group-hover:border-destructive group-hover:bg-card group-hover:outline-destructive'
                   )}
                 >
                   {completed ? <Check className="h-4 w-4" /> : index + 1}
@@ -116,7 +140,8 @@ export function Stepper({
                           last && 'right-0',
                           index !== 0 && !last && 'left-1/2 -translate-x-1/2'
                         )
-                      : 'hidden text-muted-foreground'
+                      : 'hidden text-muted-foreground',
+                    hasErrors && !active && 'text-destructive'
                   )}
                 >
                   {step.title}

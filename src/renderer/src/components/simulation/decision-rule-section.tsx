@@ -1,4 +1,4 @@
-import { insert, remove, useField, useFieldArray } from '@formisch/react'
+import { insert, remove, useField, useFieldArray, validate } from '@formisch/react'
 import type { DecisionRule } from '@shared/simulation-types'
 import { Plus } from 'lucide-react'
 import { type ReactElement } from 'react'
@@ -49,12 +49,16 @@ export function DecisionRuleSection({ form }: { form: SimulationFormStore }): Re
             type="button"
             variant="outline"
             disabled={locked || types.includes(type)}
-            onClick={() =>
+            onClick={() => {
               insert(form, {
                 path: ['decisionRules'],
                 initialInput: defaultDecisionRule(type, outcomeType.input)
               })
-            }
+              // Until the form is first submitted (Run), formisch doesn't
+              // re-validate when a rule is added or removed, so do it here:
+              // the stepper shows which steps have errors straight away
+              void validate(form)
+            }}
           >
             <Plus data-icon="inline-start" />
             {label}
@@ -72,7 +76,11 @@ export function DecisionRuleSection({ form }: { form: SimulationFormStore }): Re
             key={id}
             form={form}
             index={index}
-            onRemove={() => remove(form, { path: ['decisionRules'], at: index })}
+            onRemove={() => {
+              remove(form, { path: ['decisionRules'], at: index })
+              // As when adding one, above
+              void validate(form)
+            }}
           />
         ))}
       </div>

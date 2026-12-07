@@ -1,5 +1,5 @@
 import type { SubmitHandler } from '@formisch/react'
-import { Form, getDeepErrorEntries, submit, useForm, validate } from '@formisch/react'
+import { focus, Form, getDeepErrorEntries, submit, useForm, validate } from '@formisch/react'
 import { FIELD_LABELS } from '@shared/field-labels'
 import { checkSimulationRunInput } from '@shared/simulation-input-schema'
 import type { DesignInput, SimulationRunInput } from '@shared/simulation-types'
@@ -34,7 +34,7 @@ import { SampleSizeHelp } from './sample-size-help'
 import { SampleSizeSection } from './sample-size-section'
 import { StepAttemptedContext } from './step-errors'
 import { StepHelpCard } from './step-help-card'
-import { firstInvalidStep, hasAnyFieldError } from './utils'
+import { firstInvalidStep, hasAnyFieldError, hasFieldError } from './utils'
 
 type SimulationFormProps = {
   onRun: (input: SimulationRunInput, output: DesignInput) => Promise<void>
@@ -51,7 +51,7 @@ type WizardStep = {
   title: string
   // Heading for the help card, when it isn't about the step's fields
   helpTitle?: string
-  fields: string[]
+  fields: (keyof DesignInput)[]
   render: (form: SimulationFormStore) => ReactElement
   help: (form: SimulationFormStore) => ReactElement
 }
@@ -161,6 +161,16 @@ export function SimulationForm({
 
     if (invalid !== null) {
       goTo(invalid)
+      // The step's first field with errors, and its first error by its own
+      // path: a decision rule's margin or cutoff, not the list holding them.
+      // (The type guard tells TypeScript the path isn't the form's own, [].)
+      const field = steps[invalid].fields.find((name) => hasFieldError(errors, name))
+      const entry = errors.find(
+        (error): error is typeof error & { path: Exclude<typeof error.path, readonly []> } =>
+          field !== undefined && error.path[0] === field
+      )
+      // After goTo has rendered: until then the step is inert and can't take focus
+      if (entry) requestAnimationFrame(() => focus(form, { path: entry.path }))
       return false
     }
     return true
@@ -247,6 +257,17 @@ export function SimulationForm({
   const { title, helpTitle = title } = steps[step]
   const help = steps[step].help(form)
 
+  // The first step from here on with errors, if any; the stepper shows the
+  // steps after it locked. Reading the form's errors during render
+  // subscribes this component to them, so it follows every keystroke
+  // without any state of its own.
+  const stepperErrors = getDeepErrorEntries(form)
+  const blockedStep = firstInvalidStep(
+    step,
+    steps.length,
+    (index) => !hasAnyFieldError(stepperErrors, steps[index].fields)
+  )
+
   return (
     // Both cards size to their content rather than filling the page; once
     // a step is taller than the window, each flex level down to the step
@@ -286,6 +307,7 @@ export function SimulationForm({
               reachedStep={reachedStep}
               onStepClick={handleStepClick}
               allowAnyStep={isRunning}
+              blockedStep={blockedStep}
               className="shrink-0 pb-6"
             />
             <Separator className="h-px" />
