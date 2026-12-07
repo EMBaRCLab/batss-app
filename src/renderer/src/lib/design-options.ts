@@ -55,9 +55,10 @@ export function getTreatmentEffectLabel(
 }
 
 // The treatment effect value's field label, named after the chosen effect
-// (e.g. "Odds ratio")
+// (e.g. "Target odds ratio"), or undefined before one is chosen
 export function getTreatmentEffectValueLabel(
   value: (typeof treatmentEffects)[number]['value'] | undefined
 ): string | undefined {
-  return treatmentEffects.find((effect) => effect.value === value)?.label
+  const label = treatmentEffects.find((effect) => effect.value === value)?.label
+  return label && `Target ${label.toLowerCase()}`
 }
