@@ -92,12 +92,14 @@ export default function Simulation(): ReactElement {
         startOnReview={startFrom !== null}
         header={
           <CardTitle>
-            {design?.name}
-            {design && design.results.length > 0 && (
-              <span className="ml-2 text-sm font-normal text-muted-foreground">
-                · {design.results.length} run{design.results.length === 1 ? '' : 's'} so far
-              </span>
-            )}
+            <h1>
+              {design?.name}
+              {design && design.results.length > 0 && (
+                <span className="ml-2 text-sm font-normal text-muted-foreground">
+                  · {design.results.length} run{design.results.length === 1 ? '' : 's'} so far
+                </span>
+              )}
+            </h1>
           </CardTitle>
         }
       />
@@ -105,7 +107,9 @@ export default function Simulation(): ReactElement {
         <Card className="shrink-0">
           <Collapsible open={logsOpen} onOpenChange={setLogsOpen}>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="text-lg">Simulation progress</CardTitle>
+              <CardTitle className="text-lg">
+                <h2>Simulation progress</h2>
+              </CardTitle>
 
               <CollapsibleTrigger
                 render={

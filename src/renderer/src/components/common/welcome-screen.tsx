@@ -42,7 +42,9 @@ export function WelcomeScreen(): ReactElement {
     <div className="flex min-h-screen items-center justify-center bg-background p-6">
       <Card className="w-full max-w-lg">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl">BATSS Studio</CardTitle>
+          <CardTitle className="text-2xl">
+            <h1>BATSS Studio</h1>
+          </CardTitle>
           <CardDescription>
             Welcome to BATSS Studio. This application is based on the BATSS (Bayesian Adaptive Trial
             Simulator Software) software package. BATSS Studio will allow you to create a Bayesian

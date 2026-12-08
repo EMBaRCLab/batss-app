@@ -32,8 +32,8 @@ export default function Results(): ReactElement {
         {/* Run history for this design */}
         <RunsHistory />
 
-        {/* Selected run detail. A div, not <main>: the app layout's <main>
-            already wraps every page */}
+        {/* Selected run detail. A div, not <main>: the app layout's
+            SidebarInset is already the <main> around every page */}
         <div className="min-w-0 @3xl:min-h-0 @3xl:flex-1 @3xl:overflow-y-auto @3xl:p-6">
           <section className="flex flex-col gap-6">
             <Button className="self-start" variant="link" onClick={() => navigate('table')}>

@@ -20,7 +20,9 @@ export function ResultsEmpty(): ReactElement {
     <div className="flex h-full items-center justify-center p-6">
       <Empty>
         <EmptyHeader>
-          <EmptyTitle>No results yet</EmptyTitle>
+          <EmptyTitle>
+            <h1>No results yet</h1>
+          </EmptyTitle>
           <EmptyDescription>
             Run a BATSS simulation for this design, or load a saved design to view its results.
           </EmptyDescription>

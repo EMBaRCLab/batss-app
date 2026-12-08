@@ -131,7 +131,7 @@ export function DataTable<TData extends DataTableRow>({
     <div className="flex flex-col gap-4">
       {(title || description) && (
         <div className="flex flex-col gap-1">
-          {title && <h3 className="text-lg font-semibold">{title}</h3>}
+          {title && <h1 className="text-lg font-semibold">{title}</h1>}
           {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </div>
       )}

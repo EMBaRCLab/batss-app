@@ -65,7 +65,9 @@ export default function Batch(): ReactElement {
     <div className="mx-auto flex h-full min-h-0 w-full max-w-352 flex-col gap-4 p-6">
       <Card>
         <CardHeader>
-          <CardTitle>Batch processing</CardTitle>
+          <CardTitle>
+            <h1>Batch processing</h1>
+          </CardTitle>
           <CardDescription>
             Upload a CSV where each row is a complete simulation to run — every column is read
             directly from the file.
@@ -183,7 +185,9 @@ export default function Batch(): ReactElement {
       {entries.length > 0 && (
         <Card className="min-h-0 flex-1">
           <CardHeader>
-            <CardTitle>Batch results</CardTitle>
+            <CardTitle>
+              <h2>Batch results</h2>
+            </CardTitle>
             <CardDescription>
               {entries.length} run(s) completed so far. Click a row to view its full results.
             </CardDescription>
