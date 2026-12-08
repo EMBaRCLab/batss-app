@@ -21,8 +21,10 @@ import { handle } from './trusted-ipc'
 // The folder last picked in the Browse dialog (see setOutputPath)
 let lastBrowsedDirectory: string | null = null
 
-function isNetworkPath(value: string): boolean {
-  return value.startsWith('\\\\') || value.startsWith('//')
+// Windows treats any two leading slashes, either way round (\\, //, \/
+// or /\), as a network path (\\server\share)
+export function isNetworkPath(value: string): boolean {
+  return /^[\\/]{2}/.test(value)
 }
 
 export function registerSettingsIPC(): void {
