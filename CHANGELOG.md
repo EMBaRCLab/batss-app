@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.5.2](https://github.com/EMBaRCLab/batss-studio/compare/v6.5.1...v6.5.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* remove ABC-INLA ([b24be3f](https://github.com/EMBaRCLab/batss-studio/commit/b24be3f08d390400146477d42d8b7116da2ccbcf))
+
 ## [6.5.1](https://github.com/EMBaRCLab/batss-app/compare/v6.5.0...v6.5.1) (2026-12-08)
 
 
