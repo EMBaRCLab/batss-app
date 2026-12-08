@@ -5,7 +5,7 @@ WORKDIR /app
 ENV DEBIAN_FRONTEND=noninteractive
 
 
-# --- Node.js 24 (LTS) via NodeSource; keep in step with .nvmrc and release.yml ---
+# --- Node.js 24 (LTS) via NodeSource; keep in step with .nvmrc, check.yml and release.yml ---
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
@@ -49,7 +49,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libudunits2-dev \
   && rm -rf /var/lib/apt/lists/*
 
-# Electron runtime libraries (unchanged from before)
+# Electron runtime libraries
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgtk-3-0 \
     libnss3 \

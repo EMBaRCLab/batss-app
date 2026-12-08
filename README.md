@@ -38,7 +38,7 @@ A desktop application facilitating Adaptive Bayesian Clinical (ABC) Trial Design
   - [Project Structure](#project-structure)
   - [How It Works](#how-it-works)
   - [Troubleshooting](#troubleshooting)
-    - [Error Log](#error-log)
+    - [Error log](#error-log)
       - [Where to find it](#where-to-find-it)
       - [What's in it](#whats-in-it)
       - [Good to know](#good-to-know)
@@ -140,11 +140,14 @@ not verify the publisher or mean Apple has checked the app for malware.
 
 The container provides a Linux environment with Node, R, and every system library BATSS/INLA need to build from source, so you don't need any of that installed on your host.
 
-1. **Build and start the container:**
+1. **Build and start the container.** Export your user and group IDs first: the container runs as you, so files it creates stay yours, and `docker-compose.yml` reads them from `UID` and `GID`:
 
    ```bash
+   export UID GID=$(id -g)
    docker compose up -d
    ```
+
+   `DISPLAY` must also be set, as it is in a normal desktop session.
 
    (Older Docker installs use `docker-compose`, with a hyphen.)
 
@@ -287,7 +290,7 @@ batss-app/
 
 ## Troubleshooting
 
-### Error Log
+### Error log
 
 When something goes wrong unexpectedly (a simulation crashing, R setup failing, an update not downloading), BATSS Studio shows a short message with a **reference** such as `Reference: 7F3A-92CD` instead of the raw technical error. Raw errors can contain file paths, usernames and server details, and aren't meaningful to most users.
 
@@ -295,7 +298,7 @@ The full details are saved under that same reference in an error log file, so a 
 
 #### Where to find it
 
-The easiest way is **Settings → Error Log → Show Error Log**, which opens your file manager with the log selected (or its folder, if nothing has been recorded yet). Settings also shows the full path.
+The easiest way is **Settings → Error log → Show error log**, which opens your file manager with the log selected (or its folder, if nothing has been recorded yet). Settings also shows the full path.
 
 The file is `logs/errors.log` in BATSS Studio's data folder:
 
@@ -405,7 +408,7 @@ Dependabot's `github-actions` ecosystem can automate this (it bumps the SHA and 
 
 **Electron fuses.** `electron-builder.yml` sets `electronFuses` so a packaged BATSS Studio can't be used to run other code: `runAsNode`, `NODE_OPTIONS` and `--inspect` are disabled, the app only loads from its own `app.asar`, and on macOS and Windows a modified `app.asar` won't load.
 
-**Updates are downloaded only on request.** Releases aren't code-signed yet, so the auto-updater can only check a download against a hash published in the same GitHub release. BATSS Studio therefore never downloads an update by itself: when one is available it offers a **Download** button, and installing still needs **Restart & Install** (on macOS, dragging the new copy into Applications).
+**Updates are downloaded only on request.** Releases aren't code-signed yet, so the auto-updater can only check a download against a hash published in the same GitHub release. BATSS Studio therefore never downloads an update by itself: when one is available it offers a **Download** button, and installing still needs **Restart & install** (on macOS, dragging the new copy into Applications).
 
 **Still to do:** code-sign the Windows build (and set `publisherName` so the updater verifies it), and sign and notarize the macOS build with an Apple Developer ID. Signing certificates must be stored as GitHub Actions secrets, never in the repository.
 
