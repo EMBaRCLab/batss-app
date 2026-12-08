@@ -20,7 +20,7 @@ export function OutcomeTypeHelp({ form }: { form: SimulationFormStore }): ReactE
             : 'border-l-transparent'
         }`}
       >
-        <h4 className="font-medium text-primary">Binary</h4>
+        <h3 className="font-medium text-primary">Binary</h3>
 
         <ul className="list-disc space-y-2 pl-5 leading-relaxed">
           <li>Each participant either experiences the event or does not</li>
@@ -35,7 +35,7 @@ export function OutcomeTypeHelp({ form }: { form: SimulationFormStore }): ReactE
             : 'border-l-transparent'
         }`}
       >
-        <h4 className="font-medium text-primary">Continuous</h4>
+        <h3 className="font-medium text-primary">Continuous</h3>
 
         <ul className="list-disc space-y-2 pl-5 leading-relaxed">
           <li>Each participant has a numerical measurement</li>
@@ -50,9 +50,9 @@ export function OutcomeTypeHelp({ form }: { form: SimulationFormStore }): ReactE
             : 'border-l-transparent'
         }`}
       >
-        <h4 className="font-medium text-primary">
+        <h3 className="font-medium text-primary">
           Ordinal <span className="font-normal">(under development)</span>
-        </h4>
+        </h3>
 
         <ul className="list-disc space-y-2 pl-5 leading-relaxed">
           <li>Each participant is scored with an ordered category</li>
@@ -61,9 +61,9 @@ export function OutcomeTypeHelp({ form }: { form: SimulationFormStore }): ReactE
       </div>
 
       <div className={`rounded-md border-l-2 p-3 transition-colors border-l-transparent`}>
-        <h4 className="font-medium text-primary">
+        <h3 className="font-medium text-primary">
           Count <span className="font-normal">(under development)</span>
-        </h4>
+        </h3>
 
         <ul className="list-disc space-y-2 pl-5 leading-relaxed">
           <li>Each participant contributes a non-negative event count</li>

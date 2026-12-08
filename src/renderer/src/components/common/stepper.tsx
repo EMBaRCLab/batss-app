@@ -116,8 +116,8 @@ export function Stepper({
                       'group-hover:border-primary group-hover:bg-primary/5',
                     clickable && !active && !locked && CLICKABLE_HOVER,
                     // Last, so it wins over the hover colours above. On the
-                    // card's colour, with no hover tint, as the red only just
-                    // reaches 4.5:1 contrast there (like an invalid field's label)
+                    // card's colour, with no hover tint, like an invalid
+                    // field's label
                     hasErrors &&
                       !active &&
                       'border-destructive bg-card text-destructive group-hover:border-destructive group-hover:bg-card group-hover:outline-destructive'

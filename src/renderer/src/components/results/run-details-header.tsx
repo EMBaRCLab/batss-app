@@ -127,7 +127,6 @@ function RunDetails({ entry }: { entry: SimulationResultEntry }): ReactElement {
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-x-4 gap-y-3 items-start">
           <div className="grow basis-48 min-w-0">
-            <h1 className="sr-only">Results</h1>
             <EditableInPlaceInput
               name={entry.name ?? ''}
               emptyLabel={createdAt}

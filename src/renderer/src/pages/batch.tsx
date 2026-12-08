@@ -65,7 +65,9 @@ export default function Batch(): ReactElement {
     <div className="mx-auto flex h-full min-h-0 w-full max-w-352 flex-col gap-4 p-6">
       <Card>
         <CardHeader>
-          <CardTitle>Batch processing</CardTitle>
+          <CardTitle>
+            <h1>Batch processing</h1>
+          </CardTitle>
           <CardDescription>
             Upload a CSV where each row is a complete simulation to run — every column is read
             directly from the file.
@@ -74,7 +76,14 @@ export default function Batch(): ReactElement {
 
         <CardContent className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="outline" render={<label />} nativeButton={false}>
+            {/* Focus lands on the hidden file input inside, so the label
+                shows the button's focus ring for it */}
+            <Button
+              variant="outline"
+              render={<label />}
+              nativeButton={false}
+              className="has-focus-visible:border-ring has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"
+            >
               <Upload className="mr-2 h-4 w-4" />
               {fileName ?? 'Upload CSV'}
               <input type="file" accept=".csv" className="sr-only" onChange={handleFile} />
@@ -87,37 +96,48 @@ export default function Batch(): ReactElement {
 
             {validations.length > 0 && (
               <span className="text-sm text-muted-foreground">
-                {validations.length} row(s) loaded
+                {validations.length} row{validations.length === 1 ? '' : 's'} loaded
               </span>
             )}
           </div>
 
-          {parseError && <p className="text-sm text-destructive">{parseError}</p>}
-
-          {validations.length > 0 && (
-            <div className="rounded-md border bg-muted/30 p-3 text-sm">
-              {invalidRows.length > 0 ? (
-                <div className="space-y-1">
-                  <p className="font-medium text-destructive">
-                    {invalidRows.length} of {validations.length} row(s) failed validation and will
-                    be skipped:
-                  </p>
-                  <ul className="list-disc space-y-0.5 pl-5 text-destructive/90">
-                    {invalidRows.slice(0, MAX_LISTED_ERRORS).map((row) => (
-                      <li key={row.rowIndex}>{row.errors[0]}</li>
-                    ))}
-                    {invalidRows.length > MAX_LISTED_ERRORS && (
-                      <li>…and {invalidRows.length - MAX_LISTED_ERRORS} more</li>
-                    )}
-                  </ul>
-                </div>
-              ) : (
-                <p className="text-primary">
-                  All {validations.length} row(s) are valid and ready to run.
-                </p>
-              )}
-            </div>
+          {parseError && (
+            <p role="alert" className="text-sm text-destructive">
+              {parseError}
+            </p>
           )}
+
+          {/* Always there, so the check of a newly loaded file is read out.
+              Out of the layout while empty, so it adds no gap */}
+          <div role="status" className="empty:sr-only">
+            {validations.length > 0 && (
+              <div className="rounded-md border bg-muted/30 p-3 text-sm">
+                {invalidRows.length > 0 ? (
+                  <div className="space-y-1">
+                    <p className="font-medium text-destructive">
+                      {invalidRows.length} of {validations.length}{' '}
+                      {validations.length === 1 ? 'row' : 'rows'} failed validation and will be
+                      skipped:
+                    </p>
+                    <ul className="list-disc space-y-0.5 pl-5 text-destructive/90">
+                      {invalidRows.slice(0, MAX_LISTED_ERRORS).map((row) => (
+                        <li key={row.rowIndex}>{row.errors[0]}</li>
+                      ))}
+                      {invalidRows.length > MAX_LISTED_ERRORS && (
+                        <li>…and {invalidRows.length - MAX_LISTED_ERRORS} more</li>
+                      )}
+                    </ul>
+                  </div>
+                ) : (
+                  <p className="text-primary">
+                    {validations.length === 1
+                      ? 'The row is valid and ready to run.'
+                      : `All ${validations.length} rows are valid and ready to run.`}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
 
           <div className="flex items-center gap-2">
             <Button onClick={handleRun} disabled={validInputs.length === 0 || busy !== 'idle'}>
@@ -168,9 +188,12 @@ export default function Batch(): ReactElement {
       {entries.length > 0 && (
         <Card className="min-h-0 flex-1">
           <CardHeader>
-            <CardTitle>Batch results</CardTitle>
+            <CardTitle>
+              <h2>Batch results</h2>
+            </CardTitle>
             <CardDescription>
-              {entries.length} run(s) completed so far. Click a row to view its full results.
+              {entries.length} run{entries.length === 1 ? '' : 's'} completed so far. Click a row to
+              view its full results.
             </CardDescription>
           </CardHeader>
 

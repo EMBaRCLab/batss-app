@@ -287,7 +287,11 @@ export function SimulationForm({
     // Both cards size to their content rather than filling the page; once
     // a step is taller than the window, each flex level down to the step
     // body shrinks (min-h-0) and the step body scrolls.
-    <div className="flex min-h-0 items-start gap-4">
+    // Sized by the space the form has, not the window's: with the sidebar
+    // open a 1024px window leaves too little for the form and the help card
+    // side by side. From 64rem the help card shows, and the stepper keeps
+    // its labels; below it the form offers a Help sheet instead.
+    <div className="@container/sim flex min-h-0 items-start gap-4">
       <Card className="flex max-h-full min-h-0 min-w-0 flex-1 flex-col">
         {header && <CardHeader className="shrink-0">{header}</CardHeader>}
         <CardContent className="flex min-h-0 flex-col">
@@ -364,7 +368,7 @@ export function SimulationForm({
               </fieldset>
             </div>
 
-            <div className="shrink-0 pb-4 lg:hidden">
+            <div className="shrink-0 pb-4 @5xl/sim:hidden">
               <Sheet>
                 <SheetTrigger
                   render={

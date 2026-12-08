@@ -61,7 +61,7 @@ export function ReviewSection({ form }: { form: SimulationFormStore }): ReactEle
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-4">
-        <h3 className="font-semibold">Review simulation design</h3>
+        <h2 className="font-semibold">Review simulation design</h2>
       </div>
 
       <div className="space-y-2 text-sm text-muted-foreground">

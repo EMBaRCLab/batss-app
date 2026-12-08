@@ -10,7 +10,10 @@ import { usePersistentBoolean } from '@/hooks/use-persistent-boolean'
 // sessions
 const HELP_OPEN_KEY = 'batss-studio:simulation-help-open'
 
-/** The current step's help, in a card beside the simulation form (lg and up). */
+/**
+ * The current step's help, in a card beside the simulation form, when the
+ * form has room for both (its `sim` container is 64rem or more).
+ */
 export function StepHelpCard({
   title,
   children
@@ -20,14 +23,16 @@ export function StepHelpCard({
 }): ReactElement {
   const [helpOpen, setHelpOpen] = usePersistentBoolean(HELP_OPEN_KEY, true)
 
-  // A quieter card beside the form, so the form card is only inputs (below
-  // lg the form offers a Help sheet instead). Scrolls past the window's
+  // A quieter card beside the form, so the form card is only inputs (when
+  // there isn't room, the form offers a Help sheet instead). Scrolls past the window's
   // height in a plain overflow div rather than ScrollArea, which needs a
   // fixed-height parent.
   return helpOpen ? (
-    <Card className="hidden max-h-full w-88 shrink-0 flex-col bg-muted/30 lg:flex">
+    <Card className="hidden max-h-full w-88 shrink-0 flex-col bg-muted/30 @5xl/sim:flex">
       <CardHeader className="shrink-0">
-        <CardTitle className="text-base">{title}</CardTitle>
+        <CardTitle className="text-base">
+          <h2>{title}</h2>
+        </CardTitle>
         <CardAction>
           <Tooltip>
             <TooltipTrigger
@@ -51,7 +56,7 @@ export function StepHelpCard({
     </Card>
   ) : (
     // Collapsed to a single button; the form card takes the freed width
-    <Card className="hidden shrink-0 bg-muted/30 p-1 lg:flex">
+    <Card className="hidden shrink-0 bg-muted/30 p-1 @5xl/sim:flex">
       <Tooltip>
         <TooltipTrigger
           render={

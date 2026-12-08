@@ -10,7 +10,7 @@ export function ContinuousOutcomeSection({ form }: { form: SimulationFormStore }
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h3 className="font-semibold">Continuous outcome parameters</h3>
+        <h2 className="font-semibold">Continuous outcome parameters</h2>
         <OutcomeParametersIntro />
       </div>
       <div className="space-y-6">

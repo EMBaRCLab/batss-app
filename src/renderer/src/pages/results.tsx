@@ -29,11 +29,15 @@ export default function Results(): ReactElement {
     // keep the full width.
     <div className="@container h-full min-h-0 min-w-0 overflow-y-auto">
       <div className="flex flex-col gap-4 p-6 @3xl:h-full @3xl:flex-row @3xl:gap-0">
+        {/* First, so the page's outline starts here and not at the run
+            list's h2 */}
+        <h1 className="sr-only">Results</h1>
+
         {/* Run history for this design */}
         <RunsHistory />
 
-        {/* Selected run detail. A div, not <main>: the app layout's <main>
-            already wraps every page */}
+        {/* Selected run detail. A div, not <main>: the app layout's
+            SidebarInset is already the <main> around every page */}
         <div className="min-w-0 @3xl:min-h-0 @3xl:flex-1 @3xl:overflow-y-auto @3xl:p-6">
           <section className="flex flex-col gap-6">
             <Button className="self-start" variant="link" onClick={() => navigate('table')}>

@@ -67,7 +67,7 @@ export function RunSummaryChart(): ReactElement | null {
       <CardHeader className="gap-2">
         <div className="flex items-center justify-between">
           <CardTitle>
-            Graphical summary of simulated trial results by treatment effect scenario
+            <h2>Graphical summary of simulated trial results by treatment effect scenario</h2>
           </CardTitle>
           <DropdownMenu>
             <DropdownMenuTrigger

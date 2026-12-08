@@ -26,9 +26,10 @@ export function AppLayout({ children }: { children: React.ReactNode }): ReactEle
         <AppBanner />
         <UpdateBanner />
 
-        <main className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
+        {/* A div: SidebarInset is already the page's <main> */}
+        <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
           <TooltipProvider>{children}</TooltipProvider>
-        </main>
+        </div>
       </SidebarInset>
       <RunProgressPanel />
       <Toaster />

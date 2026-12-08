@@ -116,7 +116,7 @@ export function DecisionRuleCard({ form, index, onRemove }: DecisionRuleCardProp
     <div className="rounded-lg border bg-background">
       <div className="flex items-start justify-between gap-4 border-b px-6 py-4">
         <div>
-          <h4 className="text-base font-semibold">{text.title}</h4>
+          <h3 className="text-base font-semibold">{text.title}</h3>
           <p className="text-sm text-muted-foreground">{text.description}</p>
         </div>
 
