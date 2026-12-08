@@ -74,7 +74,14 @@ export default function Batch(): ReactElement {
 
         <CardContent className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="outline" render={<label />} nativeButton={false}>
+            {/* Focus lands on the hidden file input inside, so the label
+                shows the button's focus ring for it */}
+            <Button
+              variant="outline"
+              render={<label />}
+              nativeButton={false}
+              className="has-focus-visible:border-ring has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50"
+            >
               <Upload className="mr-2 h-4 w-4" />
               {fileName ?? 'Upload CSV'}
               <input type="file" accept=".csv" className="sr-only" onChange={handleFile} />
