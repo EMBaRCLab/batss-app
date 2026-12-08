@@ -30,7 +30,9 @@ export function StepHelpCard({
   return helpOpen ? (
     <Card className="hidden max-h-full w-88 shrink-0 flex-col bg-muted/30 @5xl/sim:flex">
       <CardHeader className="shrink-0">
-        <CardTitle className="text-base">{title}</CardTitle>
+        <CardTitle className="text-base">
+          <h2>{title}</h2>
+        </CardTitle>
         <CardAction>
           <Tooltip>
             <TooltipTrigger

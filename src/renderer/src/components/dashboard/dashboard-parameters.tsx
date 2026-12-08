@@ -14,7 +14,9 @@ export function DashboardParameters(): ReactElement | null {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Design parameters</CardTitle>
+        <CardTitle>
+          <h2>Design parameters</h2>
+        </CardTitle>
         <CardDescription>Most recently used trial design parameters.</CardDescription>
       </CardHeader>
       <CardContent>

@@ -53,7 +53,7 @@ export function DecisionRulePreview({
   return (
     <div className={cn('space-y-3 transition-opacity', stale && 'opacity-50')}>
       <div>
-        <h3 className="text-sm font-medium">Treatment effect</h3>
+        <h4 className="text-sm font-medium">Treatment effect</h4>
         <p className="text-xs text-muted-foreground">
           Treatment effect distribution in {distribution.name}
           <ColourDot colour={distribution.colour} />; {rule.type} margin in {margin.name}

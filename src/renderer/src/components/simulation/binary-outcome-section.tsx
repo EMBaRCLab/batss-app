@@ -17,7 +17,7 @@ export function BinaryOutcomeSection({ form }: { form: SimulationFormStore }): R
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h3 className="font-semibold">Binary outcome parameters</h3>
+        <h2 className="font-semibold">Binary outcome parameters</h2>
         <OutcomeParametersIntro />
       </div>
       <div className="space-y-6">

@@ -29,6 +29,10 @@ export default function Results(): ReactElement {
     // keep the full width.
     <div className="@container h-full min-h-0 min-w-0 overflow-y-auto">
       <div className="flex flex-col gap-4 p-6 @3xl:h-full @3xl:flex-row @3xl:gap-0">
+        {/* First, so the page's outline starts here and not at the run
+            list's h2 */}
+        <h1 className="sr-only">Results</h1>
+
         {/* Run history for this design */}
         <RunsHistory />
 

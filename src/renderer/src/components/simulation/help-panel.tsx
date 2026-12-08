@@ -29,7 +29,7 @@ export function HelpSection({
 }): ReactElement {
   return (
     <div className="space-y-2">
-      <h4 className="font-medium text-primary">{title}</h4>
+      <h3 className="font-medium text-primary">{title}</h3>
       {children}
     </div>
   )

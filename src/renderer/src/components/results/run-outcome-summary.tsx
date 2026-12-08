@@ -17,7 +17,9 @@ export function RunOutcomeSummary(): ReactElement | null {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Simulated trial results by treatment effect scenario</CardTitle>
+        <CardTitle>
+          <h2>Simulated trial results by treatment effect scenario</h2>
+        </CardTitle>
         <CardDescription>
           The following table summarizes the probabilities of each trial result by treatment effect
           scenario. The null effect scenario column shows trial results when assuming no difference

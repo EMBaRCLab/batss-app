@@ -33,7 +33,7 @@ export function DecisionRuleSection({ form }: { form: SimulationFormStore }): Re
     // content: nothing here has a height to fill or scroll within
     <div className="space-y-4">
       <div className="space-y-2">
-        <h3 className="font-semibold">Decision rules</h3>
+        <h2 className="font-semibold">Decision rules</h2>
         <p className="text-sm text-muted-foreground">
           Bayesian adaptive trials calculate the distribution of the treatment effect at each
           interim analysis. If the treatment effect distribution meets pre-specified rules,
