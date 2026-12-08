@@ -79,6 +79,49 @@ describe('saveDesign', () => {
       })
     )
   })
+
+  test('a design changed while it was being saved stays unsaved', async () => {
+    let finishSave: (result: { saved: boolean; filePath: string }) => void = () => undefined
+    const setDirty = vi.fn()
+    vi.stubGlobal('window', {
+      design: {
+        setDirty,
+        saveResult: vi.fn(
+          () =>
+            new Promise((resolve) => {
+              finishSave = resolve
+            })
+        )
+      }
+    })
+    vi.spyOn(toast, 'add').mockImplementation(() => '')
+    useDesign.setState({ isDirty: false })
+
+    const saving = useDesign.getState().saveDesign()
+    useDesign.getState().setDescription('Changed during the save')
+    finishSave({ saved: true, filePath: '/tmp/design.json' })
+
+    expect(await saving).toBe(true)
+    expect(useDesign.getState().isDirty).toBe(true)
+    expect(setDirty).toHaveBeenLastCalledWith(true)
+  })
+
+  test('a design left alone while it was being saved is marked saved', async () => {
+    const setDirty = vi.fn()
+    vi.stubGlobal('window', {
+      design: {
+        setDirty,
+        saveResult: vi.fn(async () => ({ saved: true, filePath: '/tmp/design.json' }))
+      }
+    })
+    vi.spyOn(toast, 'add').mockImplementation(() => '')
+    useDesign.setState({ isDirty: true })
+
+    expect(await useDesign.getState().saveDesign()).toBe(true)
+
+    expect(useDesign.getState().isDirty).toBe(false)
+    expect(setDirty).toHaveBeenLastCalledWith(false)
+  })
 })
 
 /** A finished run, as the design keeps it. */
