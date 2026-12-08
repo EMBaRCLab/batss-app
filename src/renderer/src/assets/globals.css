@@ -250,3 +250,17 @@
     position: absolute !important;
   }
 }
+
+/* A solid outline around a keyboard-focused button, in place of shadcn's
+   ring: that is 50% opaque, about 2:1 against the page, and on a filled
+   button its border is the fill's colour, so the focus is hard to see.
+   The 2px gap keeps the outline apart from a fill of the same colour.
+   Matched by the group/button class every button variant has: a tooltip or
+   menu trigger replaces the button's data-slot. Outside the layers so it
+   wins over the button's outline-none and ring utilities; kept here, not
+   in components/ui, which the shadcn CLI regenerates. */
+.group\/button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
