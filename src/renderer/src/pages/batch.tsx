@@ -141,9 +141,12 @@ export default function Batch(): ReactElement {
 
           {status !== 'idle' && (
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-sm">
+              {/* Announced as it changes: the floating progress panel is
+                  hidden on this page */}
+              <div role="status" className="flex items-center justify-between text-sm">
                 <span>{message}</span>
-                <span className="text-muted-foreground">
+                {/* Not read out: the message already says which row */}
+                <span aria-hidden className="text-muted-foreground">
                   {completed}/{total}
                 </span>
               </div>
