@@ -74,4 +74,4 @@ npmRebuild: false
 publish:
   provider: github
   owner: EMBaRCLab
-  repo: batss-app
+  repo: batss-studio

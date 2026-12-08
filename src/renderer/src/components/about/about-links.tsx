@@ -3,7 +3,7 @@ import { type ReactElement } from 'react'
 
 import { Button } from '@/components/ui/button'
 
-const REPO_URL = 'https://github.com/EMBaRCLab/batss-app'
+const REPO_URL = 'https://github.com/EMBaRCLab/batss-studio'
 const LAB_URL = 'https://lab.research.sickkids.ca/heath/'
 const LICENSE_URL = 'https://www.gnu.org/licenses/gpl-3.0'
 const DSI_URL = 'https://datasciences.utoronto.ca/research-software-development-support-program/'

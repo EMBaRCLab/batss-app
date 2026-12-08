@@ -2,10 +2,10 @@
   "name": "batss-studio",
   "desktopName": "batss-studio",
   "version": "6.5.1",
-  "description": "Facilitating Adaptive Bayesian Clinical (ABC) Trial Design using Integrated Nested Laplace Approximations (INLA): ABC-INLA",
+  "description": "Facilitating Adaptive Bayesian Clinical (ABC) Trial Design using Integrated Nested Laplace Approximations (INLA)",
   "main": "./out/main/index.js",
   "author": "https://lab.research.sickkids.ca/heath/",
-  "homepage": "https://github.com/EMBaRCLab/batss-app",
+  "homepage": "https://github.com/EMBaRCLab/batss-studio",
   "engines": {
     "node": ">=24"
   },
