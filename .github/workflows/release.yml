@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Tag to build and attach artifacts to'
+        description: 'Release tag to build and attach artifacts to (e.g. v6.5.0)'
         required: true
 
 # No token permissions by default; each job asks only for what it needs.
@@ -57,7 +57,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: ${{ github.event.inputs.tag_name || needs.release-please.outputs.tag_name }}
+          # Only ever a tag: a branch name (or a typo) fails here, rather
+          # than being built and released
+          ref: refs/tags/${{ github.event.inputs.tag_name || needs.release-please.outputs.tag_name }}
           # Don't leave the token in .git/config for later steps
           persist-credentials: false
 
@@ -114,6 +116,18 @@ jobs:
           pattern: installers-*
           path: dist
           merge-multiple: true
+
+      # The upload creates the release, and its tag from main, if they
+      # don't exist. So when nothing built (e.g. every checkout failed on
+      # a tag that doesn't exist), stop before it rather than leave an
+      # empty release and a stray tag.
+      - name: Check something was built
+        shell: bash
+        run: |
+          if ! compgen -G 'dist/*' > /dev/null; then
+            echo '::error::No installers were built, so nothing was published.'
+            exit 1
+          fi
 
       - name: Upload artifacts to release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
