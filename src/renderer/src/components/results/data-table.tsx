@@ -193,7 +193,7 @@ export function DataTable<TData extends DataTableRow>({
             ) : (
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-24 text-center">
-                  No results.
+                  No runs match your search or filters.
                 </TableCell>
               </TableRow>
             )}

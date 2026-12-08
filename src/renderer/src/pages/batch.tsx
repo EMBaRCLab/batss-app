@@ -96,7 +96,7 @@ export default function Batch(): ReactElement {
 
             {validations.length > 0 && (
               <span className="text-sm text-muted-foreground">
-                {validations.length} row(s) loaded
+                {validations.length} row{validations.length === 1 ? '' : 's'} loaded
               </span>
             )}
           </div>
@@ -115,8 +115,9 @@ export default function Batch(): ReactElement {
                 {invalidRows.length > 0 ? (
                   <div className="space-y-1">
                     <p className="font-medium text-destructive">
-                      {invalidRows.length} of {validations.length} row(s) failed validation and will
-                      be skipped:
+                      {invalidRows.length} of {validations.length}{' '}
+                      {validations.length === 1 ? 'row' : 'rows'} failed validation and will be
+                      skipped:
                     </p>
                     <ul className="list-disc space-y-0.5 pl-5 text-destructive/90">
                       {invalidRows.slice(0, MAX_LISTED_ERRORS).map((row) => (
@@ -129,7 +130,9 @@ export default function Batch(): ReactElement {
                   </div>
                 ) : (
                   <p className="text-primary">
-                    All {validations.length} row(s) are valid and ready to run.
+                    {validations.length === 1
+                      ? 'The row is valid and ready to run.'
+                      : `All ${validations.length} rows are valid and ready to run.`}
                   </p>
                 )}
               </div>
@@ -189,7 +192,8 @@ export default function Batch(): ReactElement {
               <h2>Batch results</h2>
             </CardTitle>
             <CardDescription>
-              {entries.length} run(s) completed so far. Click a row to view its full results.
+              {entries.length} run{entries.length === 1 ? '' : 's'} completed so far. Click a row to
+              view its full results.
             </CardDescription>
           </CardHeader>
 
