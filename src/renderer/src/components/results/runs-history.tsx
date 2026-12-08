@@ -37,7 +37,11 @@ export function RunsHistory(): ReactElement | null {
     : design.results
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-border p-4">
+    // Above the details when the page is narrow (see results.tsx), at a
+    // fixed height (its scroll area needs one) that fits about three runs
+    // and scrolls past that, but at most half the window, so the details
+    // still show at high zoom
+    <aside className="flex h-80 max-h-[50vh] shrink-0 flex-col border-b border-border pb-4 @3xl:h-full @3xl:max-h-none @3xl:w-64 @3xl:border-r @3xl:border-b-0 @3xl:p-4">
       <h2 className="mb-1 truncate text-sm font-semibold">{design.name}</h2>
       {comparing ? (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
@@ -81,7 +85,9 @@ export function RunsHistory(): ReactElement | null {
                   <RunStatusIcon status={entry.result.status} />
                 </ItemMedia>
                 <ItemContent>
-                  <ItemTitle className="min-w-0 truncate">{title}</ItemTitle>
+                  {/* Wraps rather than being cut short, so a long name can
+                      be read in full; even one long word breaks to fit */}
+                  <ItemTitle className="line-clamp-none wrap-anywhere">{title}</ItemTitle>
                   <ItemDescription>{details}</ItemDescription>
                 </ItemContent>
                 <button

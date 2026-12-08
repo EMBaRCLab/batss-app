@@ -40,7 +40,7 @@ export function ColorSchemeSetting(): ReactElement {
   return (
     <Item variant="muted">
       <ItemContent>
-        <ItemTitle>Color scheme</ItemTitle>
+        <ItemTitle>Colour scheme</ItemTitle>
         <ItemDescription>
           Choose whether BATSS Studio follows the system, light, or dark theme.
         </ItemDescription>
@@ -53,7 +53,7 @@ export function ColorSchemeSetting(): ReactElement {
             if (value) void setTheme(value)
           }}
         >
-          <SelectTrigger className="w-45" aria-label="Color scheme">
+          <SelectTrigger className="w-45" aria-label="Colour scheme">
             <SelectValue placeholder="Theme" />
           </SelectTrigger>
           <SelectContent>
@@ -94,7 +94,7 @@ export function AppIconSetting(): ReactElement {
       <ItemContent>
         <ItemTitle>App icon</ItemTitle>
         <ItemDescription>
-          Follow the color scheme or choose a fixed icon for the sidebar and macOS Dock. The Dock
+          Follow the colour scheme or choose a fixed icon for the sidebar and macOS Dock. The Dock
           icon updates while BATSS Studio is running.
         </ItemDescription>
       </ItemContent>

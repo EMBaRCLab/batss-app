@@ -38,8 +38,8 @@ export function OutcomeParametersHelp({
           <dl className="space-y-2 pl-5">
             {treatmentEffects.map((effect) => (
               <Fragment key={effect.value}>
-                <dt className="font-medium text-muted-foreground">{effect.label}</dt>
-                <dd className="space-y-2 pl-5 leading-relaxed">{effect.description}</dd>
+                <dt className="font-medium text-foreground">{effect.label}</dt>
+                <dd className="space-y-2 leading-relaxed">{effect.description}</dd>
               </Fragment>
             ))}
           </dl>
