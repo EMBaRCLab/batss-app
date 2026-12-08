@@ -99,32 +99,40 @@ export default function Batch(): ReactElement {
             )}
           </div>
 
-          {parseError && <p className="text-sm text-destructive">{parseError}</p>}
-
-          {validations.length > 0 && (
-            <div className="rounded-md border bg-muted/30 p-3 text-sm">
-              {invalidRows.length > 0 ? (
-                <div className="space-y-1">
-                  <p className="font-medium text-destructive">
-                    {invalidRows.length} of {validations.length} row(s) failed validation and will
-                    be skipped:
-                  </p>
-                  <ul className="list-disc space-y-0.5 pl-5 text-destructive/90">
-                    {invalidRows.slice(0, MAX_LISTED_ERRORS).map((row) => (
-                      <li key={row.rowIndex}>{row.errors[0]}</li>
-                    ))}
-                    {invalidRows.length > MAX_LISTED_ERRORS && (
-                      <li>…and {invalidRows.length - MAX_LISTED_ERRORS} more</li>
-                    )}
-                  </ul>
-                </div>
-              ) : (
-                <p className="text-primary">
-                  All {validations.length} row(s) are valid and ready to run.
-                </p>
-              )}
-            </div>
+          {parseError && (
+            <p role="alert" className="text-sm text-destructive">
+              {parseError}
+            </p>
           )}
+
+          {/* Always there, so the check of a newly loaded file is read out.
+              Out of the layout while empty, so it adds no gap */}
+          <div role="status" className="empty:sr-only">
+            {validations.length > 0 && (
+              <div className="rounded-md border bg-muted/30 p-3 text-sm">
+                {invalidRows.length > 0 ? (
+                  <div className="space-y-1">
+                    <p className="font-medium text-destructive">
+                      {invalidRows.length} of {validations.length} row(s) failed validation and will
+                      be skipped:
+                    </p>
+                    <ul className="list-disc space-y-0.5 pl-5 text-destructive/90">
+                      {invalidRows.slice(0, MAX_LISTED_ERRORS).map((row) => (
+                        <li key={row.rowIndex}>{row.errors[0]}</li>
+                      ))}
+                      {invalidRows.length > MAX_LISTED_ERRORS && (
+                        <li>…and {invalidRows.length - MAX_LISTED_ERRORS} more</li>
+                      )}
+                    </ul>
+                  </div>
+                ) : (
+                  <p className="text-primary">
+                    All {validations.length} row(s) are valid and ready to run.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
 
           <div className="flex items-center gap-2">
             <Button onClick={handleRun} disabled={validInputs.length === 0 || busy !== 'idle'}>

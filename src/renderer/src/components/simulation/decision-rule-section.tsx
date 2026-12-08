@@ -68,7 +68,11 @@ export function DecisionRuleSection({ form }: { form: SimulationFormStore }): Re
 
       {/* Adding or removing a rule touches the list, so "Add at least one"
           only shows after a rule was removed, or once Next is tried */}
-      {ruleErrors?.[0] && <p className="text-sm text-destructive">{ruleErrors[0]}</p>}
+      {ruleErrors?.[0] && (
+        <p role="alert" className="text-sm text-destructive">
+          {ruleErrors[0]}
+        </p>
+      )}
 
       <div className="space-y-3">
         {ruleArray.items.map((id, index) => (

@@ -65,7 +65,10 @@ export function DataTableToolbar<TData extends DataTableRow>({
           <InputGroupAddon>
             <Search className="text-muted-foreground" />
           </InputGroupAddon>
-          <InputGroupAddon align="inline-end">{resultCount} results</InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            {/* Read out as the search or filters change it */}
+            <span role="status">{resultCount} results</span>
+          </InputGroupAddon>
         </InputGroup>
         {table.getColumn('outcomeType') && (
           <DataTableFacetedFilter
