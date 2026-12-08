@@ -4,6 +4,7 @@ import { AboutCredits } from '@/components/about/about-credits'
 import { AboutDisclaimer } from '@/components/about/about-disclaimer'
 import { AboutHeader } from '@/components/about/about-header'
 import { AboutLinks } from '@/components/about/about-links'
+import { AboutPrivacy } from '@/components/about/about-privacy'
 import { useRuntime } from '@/stores/runtime'
 
 export default function About(): ReactElement {
@@ -18,6 +19,7 @@ export default function About(): ReactElement {
       <AboutHeader />
       <AboutDisclaimer />
       <AboutCredits />
+      <AboutPrivacy />
       <AboutLinks />
     </div>
   )

@@ -408,6 +408,8 @@ Dependabot's `github-actions` ecosystem can automate this (it bumps the SHA and 
 
 **Electron fuses.** `electron-builder.yml` sets `electronFuses` so a packaged BATSS Studio can't be used to run other code: `runAsNode`, `NODE_OPTIONS` and `--inspect` are disabled, the app only loads from its own `app.asar`, and on macOS and Windows a modified `app.asar` won't load.
 
+**What the app contacts.** Designs and results stay on the computer. At each launch BATSS Studio checks GitHub for a newer release, and CRAN and the R-INLA repository for R package updates. Those requests show the user's IP address and operating system, and nothing about their designs. There is no telemetry or crash reporting. The About page says the same.
+
 **Updates are downloaded only on request.** Releases aren't code-signed yet, so the auto-updater can only check a download against a hash published in the same GitHub release. BATSS Studio therefore never downloads an update by itself: when one is available it offers a **Download** button, and installing still needs **Restart & install** (on macOS, dragging the new copy into Applications).
 
 **Still to do:** code-sign the Windows build (and set `publisherName` so the updater verifies it), and sign and notarize the macOS build with an Apple Developer ID. Signing certificates must be stored as GitHub Actions secrets, never in the repository.
