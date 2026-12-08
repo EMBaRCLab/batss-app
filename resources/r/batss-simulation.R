@@ -201,14 +201,16 @@ result <- list(
   package = as.character(packageVersion("BATSS")),
   table = wide,
   chart = df,
+  # I(): written as arrays even with one simulated trial, which auto_unbox
+  # below would otherwise write as a single number
   sampleSize = list(
     H0 = list(
-      control = trials$H0$sample$Control,
-      experimental = trials$H0$sample$Experimental
+      control = I(trials$H0$sample$Control),
+      experimental = I(trials$H0$sample$Experimental)
     ),
     H1 = list(
-      control = trials$H1$sample$Control,
-      experimental = trials$H1$sample$Experimental
+      control = I(trials$H1$sample$Control),
+      experimental = I(trials$H1$sample$Experimental)
     )
   )
 )
