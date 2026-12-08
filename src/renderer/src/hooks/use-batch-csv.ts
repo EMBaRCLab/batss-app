@@ -48,6 +48,10 @@ export function useBatchCsv(): BatchCsv {
     if (!file) return
 
     setParseError(null)
+    // Cleared until the new file is read, so its check is announced even
+    // when it matches the last one (the status region in batch.tsx only
+    // speaks when its text changes)
+    setValidations([])
     setFileName(file.name)
 
     try {
