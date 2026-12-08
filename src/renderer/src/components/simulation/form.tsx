@@ -4,7 +4,7 @@ import { FIELD_LABELS } from '@shared/field-labels'
 import { checkSimulationRunInput } from '@shared/simulation-input-schema'
 import type { DesignInput, SimulationRunInput } from '@shared/simulation-types'
 import { Info, Play, Square } from 'lucide-react'
-import { type ReactElement, type ReactNode, useState } from 'react'
+import { type ReactElement, type ReactNode, useEffect, useRef, useState } from 'react'
 
 import { Stepper } from '@/components/common/stepper'
 import { DecisionRuleSection } from '@/components/simulation/decision-rule-section'
@@ -112,6 +112,21 @@ export function SimulationForm({
   const busy = useEngine((s) => s.busy)
   const cancel = useSimulation((s) => s.cancel)
   const isRunning = busy === 'simulation'
+
+  // Run and Cancel replace each other when a run starts or ends, which
+  // drops keyboard focus to the page (the focused button is removed). Put
+  // it on the footer's first action instead: Cancel while running,
+  // otherwise Run or Next.
+  // Only when focus was lost, so it never moves focus away from anything.
+  const actionsRef = useRef<HTMLDivElement>(null)
+  const wasRunning = useRef(isRunning)
+  useEffect(() => {
+    if (wasRunning.current === isRunning) return
+    wasRunning.current = isRunning
+    if (document.activeElement === document.body) {
+      actionsRef.current?.querySelector('button')?.focus()
+    }
+  }, [isRunning])
   // A design that can already run (one opened from a file) has every step
   // filled in, so all of them can be visited and show their problems
   const [complete] = useState(
@@ -379,7 +394,7 @@ export function SimulationForm({
                 Back
               </Button>
 
-              <div className="flex gap-2">
+              <div ref={actionsRef} className="flex gap-2">
                 {footerActions({ step, stepCount: steps.length, isRunning }).map(actionButton)}
               </div>
             </div>
