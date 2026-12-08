@@ -15,9 +15,9 @@
 ![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-supported-blue.svg)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Latest Release](https://img.shields.io/github/v/release/EMBaRCLab/batss-app)](https://github.com/EMBaRCLab/batss-app/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/EMBaRCLab/batss-studio)](https://github.com/EMBaRCLab/batss-studio/releases/latest)
 
-**[⬇ Download the latest release](https://github.com/EMBaRCLab/batss-app/releases/latest)**
+**[⬇ Download the latest release](https://github.com/EMBaRCLab/batss-studio/releases/latest)**
 
 ---
 
@@ -238,7 +238,7 @@ Simulations themselves (R, BATSS, INLA) and the screens aren't tested automatica
 ## Project Structure
 
 ```
-batss-app/
+batss-studio/
 ├── .github/workflows/          # CI: check.yml (every push) and release.yml (release-please + builds)
 ├── build/                      # Packaging resources: icons, macOS entitlements, Windows installer script
 ├── docs/                       # Developer guides, e.g. adding a new outcome type
