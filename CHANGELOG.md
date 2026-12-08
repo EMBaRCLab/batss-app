@@ -1,5 +1,28 @@
 # Changelog
 
+## [6.5.1](https://github.com/EMBaRCLab/batss-app/compare/v6.5.0...v6.5.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **a11y:** give every page one main heading and a labelled nav ([2ae1988](https://github.com/EMBaRCLab/batss-app/commit/2ae198867b6137564acd04c8dc30558a357a7574))
+* **a11y:** keep the command palette's title out of closed pages ([45d0156](https://github.com/EMBaRCLab/batss-app/commit/45d01563413afeb2d36a1a11eb2002bd40446d25))
+* **a11y:** read out CSV checks, the rule error and the result count ([de861bc](https://github.com/EMBaRCLab/batss-app/commit/de861bc809f38a42034851ba0ab91560eb521cdd))
+* **a11y:** show focus on an invalid field ([7cb3b60](https://github.com/EMBaRCLab/batss-app/commit/7cb3b60abe5efb05f7d757361e7ccb3a1a7daf55))
+* **a11y:** stop the headings skipping levels ([0167330](https://github.com/EMBaRCLab/batss-app/commit/01673302b550f056cf38b7d537c3fb7fb98b61b7))
+* **app:** write the home folder as ~ in the error log ([762d7fc](https://github.com/EMBaRCLab/batss-app/commit/762d7fcc6bf015bc82daeb00a6390809ffbc3bc8))
+* **batch:** read out the CSV check again when a file is re-picked ([bd4501b](https://github.com/EMBaRCLab/batss-app/commit/bd4501b1b8cf816893cc2be3cc3073125da7a427))
+* **batch:** show focus on the Upload CSV button ([6801705](https://github.com/EMBaRCLab/batss-app/commit/680170547ad04972f0699151b8ef973b56d43039))
+* health-check small and medium fixes ([aa263b4](https://github.com/EMBaRCLab/batss-app/commit/aa263b4ab52a66a325cf826bb692865687278115))
+* **results:** show a failed run's error in red ([06cce8e](https://github.com/EMBaRCLab/batss-app/commit/06cce8e4a1884a60e1f4625cbc722e6f32f5bae4))
+* **settings:** treat mixed-slash Windows network paths as network paths ([d2341ec](https://github.com/EMBaRCLab/batss-app/commit/d2341ecfa6c908292e4763442a367682026b02fd))
+* **simulation:** show the help card beside the form only when the form has room ([850cf7f](https://github.com/EMBaRCLab/batss-app/commit/850cf7f0028dfcaf8f5a7e647e22a54204e4df43))
+* **table:** wrap the pagination row in narrow windows ([6cb5270](https://github.com/EMBaRCLab/batss-app/commit/6cb527058b5b541d0f22a80cafc31d0ae5712bee))
+* **ui:** give focused buttons a solid outline ([0456058](https://github.com/EMBaRCLab/batss-app/commit/0456058bdef7ead918a74d7d44698b6379f5df49))
+* **ui:** keep invalid fields' red border solid in dark mode ([07c71ce](https://github.com/EMBaRCLab/batss-app/commit/07c71ceeb245693b52add52b73bdf7bba23c43cd))
+* **ui:** make red text readable in both themes ([324d2b5](https://github.com/EMBaRCLab/batss-app/commit/324d2b5b246b6ea5f20dbbaed6daabe5f209d5e2))
+* **ui:** write plurals properly and say why the runs table is empty ([119689e](https://github.com/EMBaRCLab/batss-app/commit/119689e41dd6e21e5bcdfd99f2dc5b6dc0dc1522))
+
 ## [6.5.0](https://github.com/EMBaRCLab/batss-app/compare/v6.4.0...v6.5.0) (2026-12-08)
 
 
