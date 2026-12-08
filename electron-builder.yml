@@ -2,13 +2,13 @@ appId: ca.embarclab.batss-studio
 productName: BATSS Studio
 directories:
   buildResources: build
+# Only what the app runs: the built code and the R script and icons.
+# electron-builder adds package.json and the production node_modules itself.
+# Listing what to include, not what to leave out, keeps anything else in
+# the folder (designs, CSVs, notes, .env) out of the installer.
 files:
-  - '!**/.vscode/*'
-  - '!src/*'
-  - '!electron.vite.config.{js,ts,mjs,cjs}'
-  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
-  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
-  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - out/**
+  - resources/**
 asarUnpack:
   - resources/**
 # Electron fuses, flipped in the packaged binary. Stops anything else on
