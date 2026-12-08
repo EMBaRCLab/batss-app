@@ -137,6 +137,17 @@ describe('runRScript', () => {
     expect(lines.filter((line) => line.includes('system('))).toHaveLength(1)
   })
 
+  test("keeps a run's created-at date on its comment line, so it can't add code", () => {
+    const createdAt = '2026-01-01\nsystem("rm -rf ~") #'
+    const script = runRScript({ ...BINARY, createdAt }, DETAILS)
+    const lines = script.split('\n')
+    const codeLines = lines.filter((line) => line.includes('system('))
+    expect(codeLines).toHaveLength(1)
+    expect(codeLines[0].startsWith('#')).toBe(true)
+    const runLine = lines.find((line) => line.startsWith('# Run of'))
+    expect(runLine).toContain('2026-01-01 system("rm -rf ~") #')
+  })
+
   test("writes the design's description as comments, one per line", () => {
     const script = runRScript(BINARY, {
       ...DETAILS,
