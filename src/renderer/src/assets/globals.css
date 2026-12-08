@@ -264,3 +264,11 @@
   outline-offset: 2px;
   box-shadow: none;
 }
+
+/* A field marked invalid keeps its full red border in dark mode too.
+   shadcn's inputs, selects, checkboxes and buttons fade it to 50% there,
+   about 2.4:1 against the field, under the 3:1 a border needs to be seen.
+   Outside the layers, and here rather than in components/ui, as above. */
+.dark [aria-invalid='true'] {
+  border-color: var(--destructive);
+}
