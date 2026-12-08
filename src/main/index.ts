@@ -9,6 +9,7 @@ import { registerAppIPC } from './ipc/app.ipc'
 import { registerBatchIPC } from './ipc/batch.ipc'
 import {
   clearUnsavedDesignChanges,
+  confirmStopRun,
   hasUnsavedDesignChanges,
   registerDesignFilesIPC
 } from './ipc/design-files.ipc'
@@ -23,6 +24,7 @@ import { registerUpdateIPC } from './ipc/update.ipc'
 import { registerAppMenu } from './menu/app-menu'
 import { rManager } from './runtime/r-manager'
 import { batchService } from './services/batch.service'
+import { engineService } from './services/engine.service'
 import { migrateLegacyDataFolder, pinAppIdentity } from './services/filesystem/app-paths'
 import { offerToRemoveLegacyMacApp } from './services/legacy-mac-app'
 import { settingsService } from './services/settings.service'
@@ -194,11 +196,29 @@ function createWindow(): void {
       return
     }
 
-    if (!hasUnsavedDesignChanges()) {
+    const { busy } = engineService.get()
+    if (busy === 'idle' && !hasUnsavedDesignChanges()) {
       return
     }
 
+    // Before any await: a close can only be stopped synchronously
     event.preventDefault()
+
+    // Closing ends a run (the app quits, or on macOS its result has no
+    // window to go to), so ask first, as switching designs does
+    if (busy !== 'idle') {
+      if (!(await confirmStopRun(mainWindow, busy))) return
+      if (busy === 'batch') batchService.cancel()
+      else simulationService.cancel()
+    }
+
+    // Checked again: rows a stopped batch finished have marked the design
+    // unsaved by now (the stopped run itself is discarded, as the dialog says)
+    if (!hasUnsavedDesignChanges()) {
+      forceClose = true
+      mainWindow?.close()
+      return
+    }
 
     const result = await dialog.showMessageBox(mainWindow!, {
       type: 'warning',
