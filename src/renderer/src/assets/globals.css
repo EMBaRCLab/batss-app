@@ -272,3 +272,13 @@
 .dark [aria-invalid='true'] {
   border-color: var(--destructive);
 }
+
+/* A focused invalid field gets the buttons' outline. shadcn's red
+   aria-invalid border and ring win over its focus styles, so focusing an
+   invalid field (as a blocked Next does) changed nothing on screen. The
+   red border stays; the red ring gives way to the outline. */
+[aria-invalid='true']:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
