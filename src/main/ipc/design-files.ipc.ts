@@ -196,6 +196,28 @@ export function clearUnsavedDesignChanges(): void {
   designHasUnsavedChanges = false
 }
 
+// Asked before anything that would stop a run: switching designs or
+// closing the window. True if the user chose to stop it.
+export async function confirmStopRun(
+  owner: Owner,
+  kind: Exclude<EngineBusy, 'idle'>
+): Promise<boolean> {
+  const result = await showMessageBox(owner, {
+    type: 'warning',
+    title: kind === 'batch' ? 'Batch running' : 'Simulation running',
+    message: `A ${kind} is still running.`,
+    detail:
+      kind === 'batch'
+        ? 'Stop it to continue? Rows that have already finished stay in the current design.'
+        : 'Stop it to continue? The run will be discarded.',
+    buttons: [kind === 'batch' ? 'Stop batch' : 'Stop simulation', 'Keep running'],
+    defaultId: 1,
+    cancelId: 1
+  })
+
+  return result.response === 0
+}
+
 export function registerDesignFilesIPC(): void {
   on(IPC.design.dirty, (_event, dirty: unknown) => {
     designHasUnsavedChanges = dirty === true
@@ -231,21 +253,7 @@ export function registerDesignFilesIPC(): void {
   handle(IPC.design.confirmStopRun, async (event, data: unknown) => {
     // Only two valid values; never put an unchecked value in dialog text
     const kind: Exclude<EngineBusy, 'idle'> = data === 'batch' ? 'batch' : 'simulation'
-
-    const result = await showMessageBox(ownerOf(event), {
-      type: 'warning',
-      title: kind === 'batch' ? 'Batch running' : 'Simulation running',
-      message: `A ${kind} is still running.`,
-      detail:
-        kind === 'batch'
-          ? 'Stop it to continue? Rows that have already finished stay in the current design.'
-          : 'Stop it to continue? The run will be discarded.',
-      buttons: [kind === 'batch' ? 'Stop batch' : 'Stop simulation', 'Keep running'],
-      defaultId: 1,
-      cancelId: 1
-    })
-
-    return result.response === 0
+    return confirmStopRun(ownerOf(event), kind)
   })
 
   handle(

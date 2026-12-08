@@ -8,6 +8,8 @@ import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+import { toast } from '@/components/ui/toast'
+import { runTitle } from '@/lib/run-status'
 import { useDesign } from '@/stores/design'
 import { useEngine } from '@/stores/engine'
 import { useNavigation } from '@/stores/navigation'
@@ -52,8 +54,12 @@ export default function Simulation(): ReactElement {
       setLogsOpen(true)
     }
 
-    // Only auto-jump if the user is still on this page.
+    // Only auto-jump if the user is still on this page. The toast says
+    // why the page changed, and is how a screen reader hears the run
+    // finished: the progress card is gone by now, and the floating run
+    // panel stays hidden after a run that ended on its own page.
     if (result.status === 'success' && useNavigation.getState().currentView === 'simulation') {
+      toast.add({ type: 'success', title: runTitle('simulation', 'success') })
       navigate('results')
     }
   }

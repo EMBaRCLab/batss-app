@@ -352,7 +352,7 @@ The app runs this script for every simulation. It reads the input as JSON (`inpu
 
    BATSS works out each patient's mean from `beta` and the link, then calls the simulation function with it, so `rpois` gets its `lambda` from BATSS. `var.control` is only for the function's _other_ settings, like `size = 1` for `rbinom` or `sd` for `rnorm`.
 
-   Before you rely on `varControl <- NULL`, check it in R (step 6 of "Testing" below). If BATSS refuses `NULL`, use `list()`.
+   Before you rely on `varControl <- NULL`, check in R that `batss.glm()` accepts `var.control = NULL`, by running a small simulation with it. If BATSS refuses `NULL`, use `list()`.
 
 3. **Nothing else.** The rest of the script (the decision rules, `batss.glm()`, reading the results) is the same for every outcome.
 

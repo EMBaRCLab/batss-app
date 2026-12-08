@@ -23,8 +23,11 @@
   --muted: oklch(0.9422 0.011 211.0375);
   --muted-foreground: oklch(0.4987 0.015 221.612);
 
-  --accent: oklch(0.6554 0.1151 214.5277);
-  --accent-foreground: oklch(1 0 0);
+  /* Highlighted menu, select and command items: a pale tint with dark
+     text, like the dark theme and sidebar, so the item's own muted text
+     and primary checkboxes stay readable on it (all 4.5:1 or more) */
+  --accent: oklch(0.93 0.035 214.5277);
+  --accent-foreground: var(--foreground);
 
   --destructive: oklch(0.5873 0.1851 35.4282);
   --destructive-foreground: oklch(1 0 0);

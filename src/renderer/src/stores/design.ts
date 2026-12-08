@@ -104,7 +104,9 @@ export const useDesign = create<DesignState>((set, get) => {
       if (!result.saved) return false
 
       set({ filePath: result.filePath ?? null })
-      setDirty(false)
+      // Still unsaved if it changed while saving (e.g. a run's result came
+      // in while the dialog was open): the file has the design from before
+      setDirty(get().design !== design)
       toast.add({ type: 'success', description: `Design saved: ${design.name}` })
 
       return true

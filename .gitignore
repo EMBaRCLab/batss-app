@@ -9,3 +9,5 @@ out
 *.tsbuildinfo
 *.csv
 UX-BACKLOG.md
+# Local R exploration, not part of the app
+/BATSS Exploration - Aug 11.R

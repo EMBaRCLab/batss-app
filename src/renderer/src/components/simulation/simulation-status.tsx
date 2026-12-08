@@ -48,7 +48,10 @@ export function SimulationStatus({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 text-sm font-medium">
+      {/* Announced as it changes (stage, then finished or failed): the
+          floating progress panel, the other place that says so, is
+          hidden on this page */}
+      <div role="status" className="flex items-center gap-2 text-sm font-medium">
         {!done ? (
           <span>{stage ? STAGE_LABEL[stage] : 'Running the simulation…'}</span>
         ) : lastResult ? (
@@ -74,7 +77,10 @@ export function SimulationStatus({
       </p>
 
       {failed && !cancelled && lastResult && 'message' in lastResult && (
-        <div className="rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
+        <div
+          role="alert"
+          className="rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive"
+        >
           {lastResult.message}
         </div>
       )}

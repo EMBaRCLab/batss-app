@@ -67,7 +67,7 @@ export function runRScript(entry: SimulationResultEntry, details: RScriptDetails
       .map(commentText)
       .filter(Boolean)
       .map((line) => `# ${line}`),
-    `# Run of ${entry.createdAt}, exported from BATSS Studio ${commentText(details.appVersion)}`,
+    `# Run of ${commentText(entry.createdAt)}, exported from BATSS Studio ${commentText(details.appVersion)}`,
     ...(entry.result.status === 'success'
       ? [`# The app ran it with BATSS ${commentText(entry.result.package)}.`]
       : []),
