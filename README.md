@@ -5,8 +5,6 @@
 > [!WARNING]
 > BATSS Studio is in **early alpha**. Features are under active development, and the application may contain bugs or undergo significant changes. Feedback and issue reports are welcome.
 
-
-
 ![Electron](https://img.shields.io/badge/Electron-47848F.svg?logo=electron&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
