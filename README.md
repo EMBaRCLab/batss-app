@@ -5,7 +5,7 @@
 > [!WARNING]
 > BATSS Studio is in **early alpha**. Features are under active development, and the application may contain bugs or undergo significant changes. Feedback and issue reports are welcome.
 
-A desktop application facilitating Adaptive Bayesian Clinical (ABC) Trial Design using Integrated Nested Laplace Approximations (INLA): ABC-INLA
+
 
 ![Electron](https://img.shields.io/badge/Electron-47848F.svg?logo=electron&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
